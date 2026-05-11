@@ -1,0 +1,172 @@
+{
+  "app": {
+    "title": "Mannajan Gudanar da Magunguna",
+    "subtitle": "Veriyon Da Ake Samun - Babban bambanci"
+  },
+  "nav": {
+    "dashboard": "Bayani",
+    "medications": "Magunguna",
+    "shape": "Gane Siffa",
+    "history": "Tarihi",
+    "knowledge": "Bayanin Kimiyya",
+    "notification": "Sanarwa",
+    "hint": "<strong style=\"color: var(--accent-primary);\">Navigation:</strong> Danna tabular dake sama don canza tsarin"
+  },
+  "voice": {
+    "title": "🔔 Tunatarwa ta Murya",
+    "desc": "Kunna murya don tunatar da lokacin cin magani",
+    "enabled": "Tunatarwa ta murya an kunna ta",
+    "disabled": "Tunatarwa ta murya an kashe ta"
+  },
+  "voiceCommand": {
+    "title": "🎤 Umarnin Murya",
+    "desc": "Yi amfani da murya ko rubutu don ƙara ko bincika magunguna",
+    "clickToSpeak": "Danna don magana",
+    "listening": "Sana'a...",
+    "examples": "Misalan umarni:",
+    "exampleAdd": "Ƙara aspirin kowace rana da safe",
+    "exampleQuery": "Bincika duk magungunan",
+    "exampleToday": "Na ci magani na yau?",
+    "exampleDelete": "Goge nifedipine",
+    "textInputHint": "💡 Shigar da umarni sannan danna tabbatar da aiwatarwa",
+    "textInputPlaceholder": "Shigar da umarni, mis: Ƙara aspirin da safe",
+    "textInputBtn": "Tabbatar",
+    "switchToText": "📝 Da fatan za a yi amfani da shigar da rubutu"
+  },
+  "stats": {
+    "total": "Adadin Magunguna",
+    "taken": "An Ci Yau",
+    "pending": "Akeyi Jiranci",
+    "adherence": "Bin ka'ida"
+  },
+  "reminders": {
+    "title": "📅 Tunatarwa na Yau",
+    "empty": "Babu tunatarwa",
+    "taken": "An ci",
+    "pending": "Ana jiranci"
+  },
+  "medication": {
+    "addTitle": "➕ Ƙara Magani",
+    "name": "💊 Sunan Magani",
+    "namePlaceholder": "mis: Nifedipine",
+    "dosage": "📏 Adadin",
+    "dosagePlaceholder": "mis: 30mg",
+    "frequency": "⏰ Yawanci",
+    "times": "🕐 Lokaci",
+    "timesPlaceholder": "mis: 08:00, 20:00",
+    "notes": "📝 Bayani",
+    "notesPlaceholder": "mis: Ci bayan abinci",
+    "addBtn": "Ƙara",
+    "resetBtn": "Saiti daga new",
+    "listTitle": "📋 Magungunana",
+    "empty": "Babu magunguna",
+    "added": "An ƙara magani!",
+    "deleted": "An goge magani!"
+  },
+  "frequency": {
+    "once": "Sau daya a rana",
+    "twice": "Sau biyu a rana",
+    "three": "Sau uku a rana"
+  },
+  "shape": {
+    "title": "🔍 Gane Siffar Magani",
+    "desc": "Danna siffa ko yi amfani da camera don gane",
+    "cameraBtn": "Dauki Hoto",
+    "manualSelect": "Zabi da hannu",
+    "round": "Zuciya",
+    "oval": "Tukuruwa",
+    "capsule": "Kwas",
+    "tablet": "Allura",
+    "coated": "Coated",
+    "diamond": "Siffar diamond"
+  },
+  "history": {
+    "title": "📋 Tarihin Canje-canje",
+    "desc": "An records duk canje-canje",
+    "empty": "Babu tarihi",
+    "create": "An ƙirƙira",
+    "delete": "An goge",
+    "modify": "An canza"
+  },
+  "camera": {
+    "title": "📷 Dauki Hoto don Gane",
+    "hint": "Sanya magani a cikin frame",
+    "accessing": "Ana fara camera...",
+    "accessError": "Ba a iya samun damar camera",
+    "quickRecognize": "Gane da sauri:",
+    "cameraUnavailable": "📷 Camera ba a samu ba",
+    "useManualSelect": "🔷 Yi amfani da zaɓi da hannu"
+  },
+  "recognition": {
+    "analyzing": "Ana bincika...",
+    "result": "Sakamakon gane",
+    "confidence": "Tabbaci",
+    "size": "Girma"
+  },
+  "commands": {
+    "addSuccess": "An ƙara",
+    "queryResult": "Jimilla",
+    "deleteSuccess": "An goge",
+    "todayStatus": "An ci yau",
+    "totalNeeded": "Jimilla da ake buƙata",
+    "noMedications": "Babu magunguna",
+    "notFound": "Ba a samu maganin",
+    "unrecognized": "Umarni ba a gane shi ba",
+    "usage": "Umarni: ƙara, bincika, goge, yau",
+    "deleteConfirm": "Ka tabbata kana son goge wannan magani?",
+    "styleReset": "Sal乐意 an sake saiti"
+  },
+  "knowledge": {
+    "title": "📚 Bayanin Kimiyyar Magani",
+    "desc": "Bincika contraindicated, interactions da umarnai don amincin magani",
+    "searchPlaceholder": "Shigar da sunan magani, mis: Aspirin",
+    "searchLabel": "🔍 Bincika Sunan Magani",
+    "contraindicationsTitle": "⚠️ M Matsuguni na Yawan Magani",
+    "interactionsTitle": "💊 Interactions na Magani",
+    "noResults": "Ba a sami bayanin magani ba",
+    "contraindicationType": "Matsugunniyar al'umma",
+    "interactionsWith": "Tare da",
+    "riskLevel": "Matakin haɗari",
+    "highRisk": "Haɗari mai girma",
+    "mediumRisk": "Haɗari mai matsakaici",
+    "lowRisk": "Haɗari kaɗan",
+    "precautions": "✅ Yanka'a ayyuka",
+    "sideEffects": "Matsanancin gefe",
+    "genericName": "Sunan ajiye",
+    "category": "Category"
+  },
+  "notification": {
+    "title": "🔔 Saitunan Sanarwa",
+    "desc": "Saiti sanarwa don 'yan uwa don tabbatar da amincin magani",
+    "familyName": "👤 Sunan Dangin",
+    "familyNamePlaceholder": "mis: Alhaji Zhang",
+    "familyPhone": "📱 Lambar Tarho",
+    "familyPhonePlaceholder": "mis: 08031234567",
+    "familyEmail": "📧 Imel",
+    "familyEmailPlaceholder": "mis: zhang@example.com",
+    "notificationMethods": "📨 Hanyoyin Sanarwa",
+    "smsNotification": "📱 Sanarwa ta SMS",
+    "emailNotification": "📧 Sanarwa ta Imel",
+    "pushNotification": "🔔 Murya sanarwa",
+    "notificationTiming": "⏰ Lokacin Sanarwa",
+    "missedReminder": "❌ Tunatarwar da aka boye (minti 30 bayan lokaci)",
+    "upcomingReminder": "⏰ Tunatarwa kafin cin magani (minti 15 kafin)",
+    "lowStockReminder": "📦 Tunatarwar ajiya",
+    "saveBtn": "💾 Ajiye Saituna",
+    "saveSuccess": "✅ An ajiye saitunan sanarwa!",
+    "saved": "An ajiye saituna"
+  },
+  "security": {
+    "warning": "⚠️ Gargadi na Tsaro",
+    "insecureAccess": "Ana samun damar ta <strong>{hostname}</strong>. Camera da gane murya suna buƙatar <strong>HTTPS</strong> ko <strong>localhost</strong>.",
+    "recommendation": "💡 Shawara: Yi amfani da <strong>https://localhost</strong> ko <strong>http://127.0.0.1</strong>",
+    "understood": "Na fahimci",
+    "httpsRequired": "HTTPS ko localhost an buƙata",
+    "voiceHTTPSRequired": "Gane murya yana buƙatar HTTPS ko localhost",
+    "voiceTextMode": "💡 An canza zuwa yanayin shigar da rubutu",
+    "cameraHTTPSRequired": "Hanyar samun damar ba a goyi bayan ta ba",
+    "cameraUseManual": "Camera yana buƙatar <strong>HTTPS</strong> ko <strong>localhost</strong>",
+    "useManualSelect": "🔷 Yi amfani da zaɓi da hannu"
+  },
+  "footer": "© 2026 Mannajan Magunguna - Zane Mai Samun"
+}

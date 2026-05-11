@@ -1,0 +1,172 @@
+{
+  "app": {
+    "title": "Gestionnaire de Médicaments Intelligent",
+    "subtitle": "Version Accessible - Contraste Élevé"
+  },
+  "nav": {
+    "dashboard": "Aperçu",
+    "medications": "Médicaments",
+    "shape": "Reconnaissance",
+    "history": "Historique",
+    "knowledge": "Base de Connaissance",
+    "notification": "Notifications",
+    "hint": "<strong style=\"color: var(--accent-primary);\">Navigation:</strong> Cliquez sur les onglets ci-dessus pour passer entre les modules"
+  },
+  "voice": {
+    "title": "🔔 Rappel Vocal",
+    "desc": "Activer la diffusion vocale pour les rappels",
+    "enabled": "Rappel vocal activé",
+    "disabled": "Rappel vocal désactivé"
+  },
+  "voiceCommand": {
+    "title": "🎤 Commande Vocale",
+    "desc": "Utilisez la voix ou la saisie texte pour ajouter ou interroger",
+    "clickToSpeak": "Cliquez pour parler",
+    "listening": "Écoute en cours...",
+    "examples": "Exemples de commandes:",
+    "exampleAdd": "Ajouter aspirine à 8h chaque jour",
+    "exampleQuery": "Lister tous les médicaments",
+    "exampleToday": "Ai-je pris mes médicaments aujourd'hui?",
+    "exampleDelete": "Supprimer nifédipine",
+    "textInputHint": "💡 Entrez une commande et cliquez sur confirmer",
+    "textInputPlaceholder": "Entrez une commande, ex: Ajouter aspirine à 8h",
+    "textInputBtn": "Confirmer",
+    "switchToText": "📝 Veuillez utiliser la saisie texte"
+  },
+  "stats": {
+    "total": "Total Médicaments",
+    "taken": "Pris Aujourd'hui",
+    "pending": "En Attente",
+    "adherence": "Observance"
+  },
+  "reminders": {
+    "title": "📅 Rappels du Jour",
+    "empty": "Aucun rappel",
+    "taken": "Pris",
+    "pending": "En Attente"
+  },
+  "medication": {
+    "addTitle": "➕ Ajouter Médicament",
+    "name": "💊 Nom du Médicament",
+    "namePlaceholder": "ex: Nifédipine LP",
+    "dosage": "📏 Dosage",
+    "dosagePlaceholder": "ex: 30mg",
+    "frequency": "⏰ Fréquence",
+    "times": "🕐 Heures",
+    "timesPlaceholder": "ex: 08:00, 20:00",
+    "notes": "📝 Notes",
+    "notesPlaceholder": "ex: Prendre avec repas",
+    "addBtn": "Ajouter",
+    "resetBtn": "Réinitialiser",
+    "listTitle": "📋 Mes Médicaments",
+    "empty": "Aucun médicament",
+    "added": "Médicament ajouté!",
+    "deleted": "Médicament supprimé!"
+  },
+  "frequency": {
+    "once": "Une fois par jour",
+    "twice": "Deux fois par jour",
+    "three": "Trois fois par jour"
+  },
+  "shape": {
+    "title": "🔍 Reconnaissance de Forme",
+    "desc": "Cliquez ou utilisez la caméra pour identifier",
+    "cameraBtn": "Prendre Photo",
+    "manualSelect": "Sélection Manuelle",
+    "round": "Rond",
+    "oval": "Ovale",
+    "capsule": "Gélule",
+    "tablet": "Comprimé",
+    "coated": "Enrobé",
+    "diamond": "Losange"
+  },
+  "history": {
+    "title": "📋 Historique des Modifications",
+    "desc": "Toutes les modifications sont enregistrées",
+    "empty": "Aucun historique",
+    "create": "Créé",
+    "delete": "Supprimé",
+    "modify": "Modifié"
+  },
+  "camera": {
+    "title": "📷 Photo pour Reconnaissance",
+    "hint": "Placez le médicament dans le cadre",
+    "accessing": "Démarrage caméra...",
+    "accessError": "Impossible d'accéder à la caméra",
+    "quickRecognize": "Reconnaissance rapide:",
+    "cameraUnavailable": "📷 Caméra indisponible",
+    "useManualSelect": "🔷 Utiliser la sélection manuelle"
+  },
+  "recognition": {
+    "analyzing": "Analyse en cours...",
+    "result": "Résultat",
+    "confidence": "Confiance",
+    "size": "Taille"
+  },
+  "commands": {
+    "addSuccess": "Ajouté",
+    "queryResult": "Total",
+    "deleteSuccess": "Supprimé",
+    "todayStatus": "Pris aujourd'hui",
+    "totalNeeded": "Total nécessaire",
+    "noMedications": "Aucun médicament",
+    "notFound": "Médicament non trouvé",
+    "unrecognized": "Commande non reconnue",
+    "usage": "Commandes: ajouter, lister, supprimer, aujourd'hui",
+    "deleteConfirm": "Êtes-vous sûr de vouloir supprimer ce médicament?",
+    "styleReset": "Styles réinitialisés"
+  },
+  "knowledge": {
+    "title": "📚 Base de Connaissance",
+    "desc": "Vérifiez les contre-indications, interactions et précautions",
+    "searchPlaceholder": "Entrez un nom de médicament, ex: Aspirine",
+    "searchLabel": "🔍 Rechercher un médicament",
+    "contraindicationsTitle": "⚠️ Contre-indications",
+    "interactionsTitle": "💊 Interactions Médicamenteuses",
+    "noResults": "Aucun résultat trouvé",
+    "contraindicationType": "Population contre-indiquée",
+    "interactionsWith": "Avec",
+    "riskLevel": "Niveau de risque",
+    "highRisk": "Haut risque",
+    "mediumRisk": "Risque moyen",
+    "lowRisk": "Faible risque",
+    "precautions": "✅ Précautions",
+    "sideEffects": "Effets secondaires possibles",
+    "genericName": "Nom générique",
+    "category": "Catégorie"
+  },
+  "notification": {
+    "title": "🔔 Paramètres de Notification",
+    "desc": "Configurer les notifications pour les membres de la famille",
+    "familyName": "👤 Nom du Membre de Famille",
+    "familyNamePlaceholder": "ex: M. Zhang",
+    "familyPhone": "📱 Téléphone",
+    "familyPhonePlaceholder": "ex: 13800138000",
+    "familyEmail": "📧 Email",
+    "familyEmailPlaceholder": "ex: zhang@example.com",
+    "notificationMethods": "📨 Méthodes de Notification",
+    "smsNotification": "📱 Notification SMS",
+    "emailNotification": "📧 Notification Email",
+    "pushNotification": "🔔 Notification Push",
+    "notificationTiming": "⏰ Moments de Notification",
+    "missedReminder": "❌ Rappel de dose manquée (30 min après)",
+    "upcomingReminder": "⏰ Rappel avant prise (15 min avant)",
+    "lowStockReminder": "📦 Rappel de stock faible",
+    "saveBtn": "💾 Enregistrer",
+    "saveSuccess": "✅ Paramètres enregistrés!",
+    "saved": "Paramètres enregistrés"
+  },
+  "security": {
+    "warning": "⚠️ Avertissement Sécurité",
+    "insecureAccess": "Accès via <strong>{hostname}</strong>. Caméra et reconnaissance vocale nécessitent <strong>HTTPS</strong> ou <strong>localhost</strong>.",
+    "recommendation": "💡 Recommandation: Utilisez <strong>https://localhost</strong> ou <strong>http://127.0.0.1</strong>",
+    "understood": "Compris",
+    "httpsRequired": "HTTPS ou localhost nécessaire",
+    "voiceHTTPSRequired": "Reconnaissance vocale nécessite HTTPS ou localhost",
+    "voiceTextMode": "💡 Mode saisie texte activé",
+    "cameraHTTPSRequired": "Méthode d'accès non prise en charge",
+    "cameraUseManual": "Caméra nécessite <strong>HTTPS</strong> ou <strong>localhost</strong>",
+    "useManualSelect": "🔷 Utiliser la sélection manuelle"
+  },
+  "footer": "© 2026 Gestionnaire de Médicaments Intelligent"
+}

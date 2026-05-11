@@ -1,0 +1,172 @@
+{
+  "app": {
+    "title": "智能用药管理系统",
+    "subtitle": "无障碍版 - 高对比度设计"
+  },
+  "nav": {
+    "dashboard": "概览",
+    "medications": "药品",
+    "shape": "形状识别",
+    "history": "变更记录",
+    "knowledge": "知识库",
+    "notification": "通知",
+    "hint": "<strong style=\"color: var(--accent-primary);\">功能导航：</strong>点击上方标签页（概览/药品/形状识别/变更记录/知识库/通知）切换不同功能模块"
+  },
+  "voice": {
+    "title": "🔔 语音提醒",
+    "desc": "开启语音播报，定时提醒服药时间",
+    "enabled": "语音提醒已开启",
+    "disabled": "语音提醒已关闭"
+  },
+  "voiceCommand": {
+    "title": "🎤 语音命令",
+    "desc": "使用语音或文本输入添加药品或查询药品信息",
+    "clickToSpeak": "点击说话",
+    "listening": "正在聆听...",
+    "examples": "可用命令示例：",
+    "exampleAdd": "添加阿司匹林，每天早上8点",
+    "exampleQuery": "查询所有药品",
+    "exampleToday": "今天的药都吃了吗",
+    "exampleDelete": "删除硝苯地平",
+    "textInputHint": "💡 输入命令后按确认按钮即可执行",
+    "textInputPlaceholder": "输入命令，例如：添加阿司匹林，每天早上8点",
+    "textInputBtn": "确认",
+    "switchToText": "📝 请使用文本输入"
+  },
+  "stats": {
+    "total": "药品总数",
+    "taken": "今日已服",
+    "pending": "待服药",
+    "adherence": "依从率"
+  },
+  "reminders": {
+    "title": "📅 今日提醒",
+    "empty": "暂无提醒",
+    "taken": "已服用",
+    "pending": "待服用"
+  },
+  "medication": {
+    "addTitle": "➕ 添加药品",
+    "name": "💊 药品名称",
+    "namePlaceholder": "例如：硝苯地平缓释片",
+    "dosage": "📏 剂量",
+    "dosagePlaceholder": "例如：30mg",
+    "frequency": "⏰ 服药频率",
+    "times": "🕐 服药时间",
+    "timesPlaceholder": "例如：08:00, 20:00",
+    "notes": "📝 注意事项",
+    "notesPlaceholder": "例如：饭后服用",
+    "addBtn": "添加药品",
+    "resetBtn": "重置",
+    "listTitle": "📋 我的药品",
+    "empty": "暂无药品，请添加",
+    "added": "药品添加成功！",
+    "deleted": "药品删除成功！"
+  },
+  "frequency": {
+    "once": "每日一次",
+    "twice": "每日两次",
+    "three": "每日三次"
+  },
+  "shape": {
+    "title": "🔍 药物形状识别",
+    "desc": "点击下方形状，或使用相机拍照，系统将自动识别药品形状特征",
+    "cameraBtn": "拍照识别",
+    "manualSelect": "手动选择形状",
+    "round": "圆形",
+    "oval": "椭圆形",
+    "capsule": "胶囊",
+    "tablet": "片剂",
+    "coated": "包衣片",
+    "diamond": "菱形"
+  },
+  "history": {
+    "title": "📋 变更记录",
+    "desc": "所有药品信息的修改都将被记录，您可以追溯历史变更",
+    "empty": "暂无变更记录",
+    "create": "创建",
+    "delete": "删除",
+    "modify": "修改"
+  },
+  "camera": {
+    "title": "📷 拍照识别药物形状",
+    "hint": "请将药物放在框内，保持平稳",
+    "accessing": "正在启动摄像头...",
+    "accessError": "无法访问摄像头，请检查权限设置",
+    "quickRecognize": "快速识别预设药物：",
+    "cameraUnavailable": "📷 摄像头功能不可用",
+    "useManualSelect": "🔷 使用手动选择"
+  },
+  "recognition": {
+    "analyzing": "正在分析药物形状...",
+    "result": "识别结果",
+    "confidence": "置信度",
+    "size": "尺寸"
+  },
+  "commands": {
+    "addSuccess": "已添加",
+    "queryResult": "共有",
+    "deleteSuccess": "已删除",
+    "todayStatus": "今日已服用",
+    "totalNeeded": "共需服用",
+    "noMedications": "暂无药品",
+    "notFound": "未找到该药品",
+    "unrecognized": "无法识别命令",
+    "usage": "可用命令：添加、查询、删除、今天",
+    "deleteConfirm": "确定要删除这个药品吗？",
+    "styleReset": "样式已重置"
+  },
+  "knowledge": {
+    "title": "📚 药品知识库",
+    "desc": "查询药品禁忌、相互作用和注意事项，确保用药安全",
+    "searchPlaceholder": "输入药品名称，例如：阿司匹林",
+    "searchLabel": "🔍 搜索药品名称",
+    "contraindicationsTitle": "⚠️ 常见药物禁忌",
+    "interactionsTitle": "💊 药物相互作用",
+    "noResults": "未找到相关药品信息",
+    "contraindicationType": "禁忌人群",
+    "interactionsWith": "与",
+    "riskLevel": "风险等级",
+    "highRisk": "高风险",
+    "mediumRisk": "中等风险",
+    "lowRisk": "低风险",
+    "precautions": "✅ 注意事项",
+    "sideEffects": "可能的不良反应",
+    "genericName": "通用名称",
+    "category": "类别"
+  },
+  "notification": {
+    "title": "🔔 亲属通知设置",
+    "desc": "设置提醒通知给家人，确保用药安全",
+    "familyName": "👤 亲属姓名",
+    "familyNamePlaceholder": "例如：张先生",
+    "familyPhone": "📱 亲属电话",
+    "familyPhonePlaceholder": "例如：13800138000",
+    "familyEmail": "📧 亲属邮箱",
+    "familyEmailPlaceholder": "例如：zhang@example.com",
+    "notificationMethods": "📨 通知方式",
+    "smsNotification": "📱 短信通知",
+    "emailNotification": "📧 邮件通知",
+    "pushNotification": "🔔 推送通知",
+    "notificationTiming": "⏰ 通知时机",
+    "missedReminder": "❌ 漏服提醒（超过服药时间30分钟）",
+    "upcomingReminder": "⏰ 服药提醒（服药时间前15分钟）",
+    "lowStockReminder": "📦 药品库存不足提醒",
+    "saveBtn": "💾 保存设置",
+    "saveSuccess": "✅ 亲属通知设置已保存！",
+    "saved": "设置已保存"
+  },
+  "security": {
+    "warning": "⚠️ 安全警告",
+    "insecureAccess": "当前使用 <strong>{hostname}</strong> 访问，摄像头和语音识别功能需要 <strong>HTTPS</strong> 或 <strong>localhost</strong> 才能正常工作。",
+    "recommendation": "💡 建议：使用 <strong>https://localhost</strong> 或 <strong>http://127.0.0.1</strong> 访问以获得完整功能",
+    "understood": "知道了",
+    "httpsRequired": "需要HTTPS或localhost",
+    "voiceHTTPSRequired": "语音识别需要 HTTPS 或 localhost 访问",
+    "voiceTextMode": "💡 已切换到文本输入模式",
+    "cameraHTTPSRequired": "当前访问方式不受支持",
+    "cameraUseManual": "摄像头功能需要 <strong>HTTPS</strong> 或 <strong>localhost</strong>",
+    "useManualSelect": "🔷 使用手动选择"
+  },
+  "footer": "© 2026 智能用药管理系统 - 无障碍设计版"
+}

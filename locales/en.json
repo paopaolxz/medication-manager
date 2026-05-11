@@ -1,0 +1,172 @@
+{
+  "app": {
+    "title": "Smart Medication Manager",
+    "subtitle": "Accessible Version - High Contrast"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "medications": "Medications",
+    "shape": "Shape Recognition",
+    "history": "History",
+    "knowledge": "Knowledge Base",
+    "notification": "Notifications",
+    "hint": "<strong style=\"color: var(--accent-primary);\">Navigation:</strong> Click tabs above to switch between modules"
+  },
+  "voice": {
+    "title": "🔔 Voice Reminder",
+    "desc": "Enable voice broadcast for medication reminders",
+    "enabled": "Voice reminder enabled",
+    "disabled": "Voice reminder disabled"
+  },
+  "voiceCommand": {
+    "title": "🎤 Voice Command",
+    "desc": "Use voice or text input to add medications or query information",
+    "clickToSpeak": "Click to speak",
+    "listening": "Listening...",
+    "examples": "Command examples:",
+    "exampleAdd": "Add aspirin at 8am daily",
+    "exampleQuery": "Query all medications",
+    "exampleToday": "Have I taken today's medicine?",
+    "exampleDelete": "Delete nifedipine",
+    "textInputHint": "💡 Enter command and click confirm to execute",
+    "textInputPlaceholder": "Enter command, e.g.: Add aspirin at 8am",
+    "textInputBtn": "Confirm",
+    "switchToText": "📝 Please use text input"
+  },
+  "stats": {
+    "total": "Total Medications",
+    "taken": "Taken Today",
+    "pending": "Pending",
+    "adherence": "Adherence"
+  },
+  "reminders": {
+    "title": "📅 Today's Reminders",
+    "empty": "No reminders",
+    "taken": "Taken",
+    "pending": "Pending"
+  },
+  "medication": {
+    "addTitle": "➕ Add Medication",
+    "name": "💊 Medication Name",
+    "namePlaceholder": "e.g., Nifedipine ER",
+    "dosage": "📏 Dosage",
+    "dosagePlaceholder": "e.g., 30mg",
+    "frequency": "⏰ Frequency",
+    "times": "🕐 Times",
+    "timesPlaceholder": "e.g., 08:00, 20:00",
+    "notes": "📝 Notes",
+    "notesPlaceholder": "e.g., Take with food",
+    "addBtn": "Add Medication",
+    "resetBtn": "Reset",
+    "listTitle": "📋 My Medications",
+    "empty": "No medications yet",
+    "added": "Medication added!",
+    "deleted": "Medication deleted!"
+  },
+  "frequency": {
+    "once": "Once Daily",
+    "twice": "Twice Daily",
+    "three": "Three Times Daily"
+  },
+  "shape": {
+    "title": "🔍 Drug Shape Recognition",
+    "desc": "Click a shape below or use the camera to take a photo",
+    "cameraBtn": "Take Photo",
+    "manualSelect": "Manual Selection",
+    "round": "Round",
+    "oval": "Oval",
+    "capsule": "Capsule",
+    "tablet": "Tablet",
+    "coated": "Coated",
+    "diamond": "Diamond"
+  },
+  "history": {
+    "title": "📋 Change History",
+    "desc": "All medication changes are recorded for traceability",
+    "empty": "No change history",
+    "create": "Created",
+    "delete": "Deleted",
+    "modify": "Modified"
+  },
+  "camera": {
+    "title": "📷 Take Photo for Shape Recognition",
+    "hint": "Place the medication in the frame, keep steady",
+    "accessing": "Starting camera...",
+    "accessError": "Cannot access camera, check permissions",
+    "quickRecognize": "Quick recognition presets:",
+    "cameraUnavailable": "📷 Camera unavailable",
+    "useManualSelect": "🔷 Use manual selection"
+  },
+  "recognition": {
+    "analyzing": "Analyzing drug shape...",
+    "result": "Recognition result",
+    "confidence": "Confidence",
+    "size": "Size"
+  },
+  "commands": {
+    "addSuccess": "Added",
+    "queryResult": "Total",
+    "deleteSuccess": "Deleted",
+    "todayStatus": "Taken today",
+    "totalNeeded": "Total needed",
+    "noMedications": "No medications",
+    "notFound": "Medication not found",
+    "unrecognized": "Command not recognized",
+    "usage": "Available: add, query, delete, today",
+    "deleteConfirm": "Are you sure you want to delete this medication?",
+    "styleReset": "Styles reset"
+  },
+  "knowledge": {
+    "title": "📚 Drug Knowledge Base",
+    "desc": "Check drug contraindications, interactions and precautions for safe medication use",
+    "searchPlaceholder": "Enter drug name, e.g., Aspirin",
+    "searchLabel": "🔍 Search Drug Name",
+    "contraindicationsTitle": "⚠️ Common Drug Contraindications",
+    "interactionsTitle": "💊 Drug Interactions",
+    "noResults": "No related drug information found",
+    "contraindicationType": "Contraindicated population",
+    "interactionsWith": "With",
+    "riskLevel": "Risk level",
+    "highRisk": "High risk",
+    "mediumRisk": "Medium risk",
+    "lowRisk": "Low risk",
+    "precautions": "✅ Precautions",
+    "sideEffects": "Possible side effects",
+    "genericName": "Generic name",
+    "category": "Category"
+  },
+  "notification": {
+    "title": "🔔 Family Notification Settings",
+    "desc": "Set up reminder notifications for family members to ensure medication safety",
+    "familyName": "👤 Family Member Name",
+    "familyNamePlaceholder": "e.g., Mr. Zhang",
+    "familyPhone": "📱 Family Phone",
+    "familyPhonePlaceholder": "e.g., 13800138000",
+    "familyEmail": "📧 Family Email",
+    "familyEmailPlaceholder": "e.g., zhang@example.com",
+    "notificationMethods": "📨 Notification Methods",
+    "smsNotification": "📱 SMS notification",
+    "emailNotification": "📧 Email notification",
+    "pushNotification": "🔔 Push notification",
+    "notificationTiming": "⏰ Notification Timing",
+    "missedReminder": "❌ Missed dose reminder (30 min after scheduled time)",
+    "upcomingReminder": "⏰ Medication reminder (15 min before scheduled time)",
+    "lowStockReminder": "📦 Low stock reminder",
+    "saveBtn": "💾 Save Settings",
+    "saveSuccess": "✅ Family notification settings saved!",
+    "saved": "Settings saved"
+  },
+  "security": {
+    "warning": "⚠️ Security Warning",
+    "insecureAccess": "Accessing via <strong>{hostname}</strong>. Camera and speech recognition require <strong>HTTPS</strong> or <strong>localhost</strong>.",
+    "recommendation": "💡 Recommendation: Use <strong>https://localhost</strong> or <strong>http://127.0.0.1</strong> for full functionality",
+    "understood": "Understood",
+    "httpsRequired": "HTTPS or localhost required",
+    "voiceHTTPSRequired": "Speech recognition requires HTTPS or localhost",
+    "voiceTextMode": "💡 Switched to text input mode",
+    "cameraHTTPSRequired": "Current access method not supported",
+    "cameraUseManual": "Camera requires <strong>HTTPS</strong> or <strong>localhost</strong>",
+    "useManualSelect": "🔷 Use manual selection"
+  },
+  "footer": "© 2026 Smart Medication Manager - Accessible Design"
+}

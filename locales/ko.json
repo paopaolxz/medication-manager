@@ -1,0 +1,109 @@
+{
+  "app": {
+    "title": "스마트 투약 관리 시스템",
+    "subtitle": "접근성 버전 - 고대비 디자인"
+  },
+  "nav": {
+    "dashboard": "개요",
+    "medications": "약물",
+    "shape": "형상 인식",
+    "history": "변경 이력",
+    "hint": "<strong style=\"color: var(--accent-primary);\">네비게이션:</strong> 위의 탭을 클릭하여 모듈을 전환합니다 (개요/약물/형상 인식/변경 이력)"
+  },
+  "voice": {
+    "title": "🔔 음성 알림",
+    "desc": "투약 시간 음성 알림 활성화",
+    "enabled": "음성 알림이 활성화되었습니다",
+    "disabled": "음성 알림이 비활성화되었습니다"
+  },
+  "voiceCommand": {
+    "title": "🎤 음성 명령",
+    "desc": "음성으로 약물 추가 또는 조회",
+    "clickToSpeak": "탭하여 말하기",
+    "listening": "듣는 중...",
+    "examples": "명령 예시:",
+    "exampleAdd": "매일 아침 8시에 아스피린 추가",
+    "exampleQuery": "모든 약물 조회",
+    "exampleToday": "오늘 약 먹었나요?",
+    "exampleDelete": "니페디핀 삭제"
+  },
+  "stats": {
+    "total": "총 약물 수",
+    "taken": "오늘 복용",
+    "pending": "대기 중",
+    "adherence": "복용 순응도"
+  },
+  "reminders": {
+    "title": "📅 오늘의 알림",
+    "empty": "알림 없음",
+    "taken": "복용 완료",
+    "pending": "복용 대기"
+  },
+  "medication": {
+    "addTitle": "➕ 약물 추가",
+    "name": "💊 약물 이름",
+    "namePlaceholder": "예: 니페디핀 서방정",
+    "dosage": "📏 용량",
+    "dosagePlaceholder": "예: 30mg",
+    "frequency": "⏰ 복용 빈도",
+    "times": "🕐 복용 시간",
+    "timesPlaceholder": "예: 08:00, 20:00",
+    "notes": "📝 주의사항",
+    "notesPlaceholder": "예: 식후 복용",
+    "addBtn": "추가",
+    "resetBtn": "초기화",
+    "listTitle": "📋 내 약물",
+    "empty": "약물이 없습니다",
+    "added": "약물이 추가되었습니다!",
+    "deleted": "약물이 삭제되었습니다!"
+  },
+  "frequency": {
+    "once": "하루 한 번",
+    "twice": "하루 두 번",
+    "three": "하루 세 번"
+  },
+  "shape": {
+    "title": "🔍 약물 형상 인식",
+    "desc": "아래 형상을 클릭하거나 카메라로 사진을 찍으세요",
+    "cameraBtn": "사진 찍기",
+    "round": "원형",
+    "oval": "타원형",
+    "capsule": "캡슐",
+    "tablet": "정제",
+    "coated": "코팅정",
+    "diamond": "마름모형"
+  },
+  "history": {
+    "title": "📋 변경 이력",
+    "desc": "모든 변경 사항이 기록됩니다",
+    "empty": "변경 이력 없음",
+    "create": "생성",
+    "delete": "삭제",
+    "modify": "수정"
+  },
+  "camera": {
+    "title": "📷 형상 인식을 위한 사진",
+    "hint": "약물을 프레임 안에 놓으세요",
+    "accessing": "카메라 시작 중...",
+    "accessError": "카메라에 접근할 수 없습니다",
+    "quickRecognize": "빠른 인식:"
+  },
+  "recognition": {
+    "analyzing": "분석 중...",
+    "result": "인식 결과",
+    "confidence": "신뢰도",
+    "size": "크기"
+  },
+  "commands": {
+    "addSuccess": "추가됨",
+    "queryResult": "총",
+    "deleteSuccess": "삭제됨",
+    "todayStatus": "오늘 복용",
+    "totalNeeded": "총 필요",
+    "noMedications": "약물 없음",
+    "notFound": "약물을 찾을 수 없습니다",
+    "unrecognized": "명령을 인식할 수 없습니다",
+    "usage": "명령: 추가, 조회, 삭제, 오늘"
+  },
+  "footer": "© 2026 스마트 투약 관리 시스템"
+}

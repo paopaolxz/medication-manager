@@ -1,0 +1,109 @@
+{
+  "app": {
+    "title": "スマート服薬管理システム",
+    "subtitle": "アクセシブル版 - ハイコントラスト"
+  },
+  "nav": {
+    "dashboard": "概要",
+    "medications": "お薬",
+    "shape": "形状認識",
+    "history": "履歴",
+    "hint": "<strong style=\"color: var(--accent-primary);\">ナビゲーション:</strong> 上のタブをクリックしてモジュールを切り替える (概要/お薬/形状認識/履歴)"
+  },
+  "voice": {
+    "title": "🔔 音声リマインダー",
+    "desc": "服薬時間の音声通知を有効にする",
+    "enabled": "音声リマインダーを有効にしました",
+    "disabled": "音声リマインダーを無効にしました"
+  },
+  "voiceCommand": {
+    "title": "🎤 音声コマンド",
+    "desc": "音声でお薬を追加または検索",
+    "clickToSpeak": "タップして話す",
+    "listening": "聴いています...",
+    "examples": "コマンド例：",
+    "exampleAdd": "毎日朝8時にアスピリンを追加",
+    "exampleQuery": "全てのお薬を検索",
+    "exampleToday": "今日の薬は飲んだ？",
+    "exampleDelete": "ニフェジピンを削除"
+  },
+  "stats": {
+    "total": "お薬総数",
+    "taken": "今日服用済み",
+    "pending": "服用待ち",
+    "adherence": "服用遵守率"
+  },
+  "reminders": {
+    "title": "📅 今日のリマインダー",
+    "empty": "リマインダーなし",
+    "taken": "服用済み",
+    "pending": "服用待ち"
+  },
+  "medication": {
+    "addTitle": "➕ お薬を追加",
+    "name": "💊 お薬名",
+    "namePlaceholder": "例：アダラートLA",
+    "dosage": "📏 用量",
+    "dosagePlaceholder": "例：30mg",
+    "frequency": "⏰ 服用頻度",
+    "times": "🕐 服用時刻",
+    "timesPlaceholder": "例：08:00, 20:00",
+    "notes": "📝 注意事項",
+    "notesPlaceholder": "例：食後に服用",
+    "addBtn": "追加",
+    "resetBtn": "リセット",
+    "listTitle": "📋 私の吃药",
+    "empty": "お薬がありません",
+    "added": "お薬を追加しました！",
+    "deleted": "お薬を削除しました！"
+  },
+  "frequency": {
+    "once": "1日1回",
+    "twice": "1日2回",
+    "three": "1日3回"
+  },
+  "shape": {
+    "title": "🔍 お薬の形状認識",
+    "desc": "下の形状をクリックするか、カメラで写真を撮ってください",
+    "cameraBtn": "写真を撮る",
+    "round": "丸型",
+    "oval": "楕円型",
+    "capsule": "カプセル",
+    "tablet": "錠剤",
+    "coated": "錠剤（コート）",
+    "diamond": "菱形"
+  },
+  "history": {
+    "title": "📋 変更履歴",
+    "desc": "すべての変更は記録されています",
+    "empty": "変更履歴なし",
+    "create": "作成",
+    "delete": "削除",
+    "modify": "変更"
+  },
+  "camera": {
+    "title": "📷 写真を撮って形状認識",
+    "hint": "お薬をフレーム内においてください",
+    "accessing": "カメラを起動中...",
+    "accessError": "カメラにアクセスできません",
+    "quickRecognize": "クイック認識："
+  },
+  "recognition": {
+    "analyzing": "分析中...",
+    "result": "認識結果",
+    "confidence": "信頼度",
+    "size": "サイズ"
+  },
+  "commands": {
+    "addSuccess": "追加しました",
+    "queryResult": "合計",
+    "deleteSuccess": "削除しました",
+    "todayStatus": "今日は服用済み",
+    "totalNeeded": "合計必要数",
+    "noMedications": "お薬がありません",
+    "notFound": "お薬が見つかりません",
+    "unrecognized": "コマンドを認識できません",
+    "usage": "コマンド：追加、検索、削除、今日"
+  },
+  "footer": "© 2026 スマート服薬管理システム"
+}

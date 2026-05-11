@@ -1,0 +1,172 @@
+{
+  "app": {
+    "title": "Gerenciador Inteligente de Medicamentos",
+    "subtitle": "Versão Acessível - Alto Contraste"
+  },
+  "nav": {
+    "dashboard": "Resumo",
+    "medications": "Medicamentos",
+    "shape": "Reconhecimento",
+    "history": "Histórico",
+    "knowledge": "Base de Conhecimento",
+    "notification": "Notificações",
+    "hint": "<strong style=\"color: var(--accent-primary);\">Navegação:</strong> Clique nas abas para alternar módulos"
+  },
+  "voice": {
+    "title": "🔔 Lembrança Vocal",
+    "desc": "Ativar reprodução vocal para lembretes",
+    "enabled": "Lembrança vocal ativada",
+    "disabled": "Lembrança vocal desativada"
+  },
+  "voiceCommand": {
+    "title": "🎤 Comando de Voz",
+    "desc": "Use voz ou texto para adicionar ou consultar medicamentos",
+    "clickToSpeak": "Clique para falar",
+    "listening": "Escutando...",
+    "examples": "Exemplos de comandos:",
+    "exampleAdd": "Adicionar aspirina às 8h",
+    "exampleQuery": "Listar todos os medicamentos",
+    "exampleToday": "Tomou meus medicamentos hoje?",
+    "exampleDelete": "Excluir nifedipina",
+    "textInputHint": "💡 Insira o comando e clique em confirmar",
+    "textInputPlaceholder": "Insira comando, ex: Adicionar aspirina às 8h",
+    "textInputBtn": "Confirmar",
+    "switchToText": "📝 Por favor use entrada de texto"
+  },
+  "stats": {
+    "total": "Total de Medicamentos",
+    "taken": "Tomados Hoje",
+    "pending": "Pendentes",
+    "adherence": "Adesão"
+  },
+  "reminders": {
+    "title": "📅 Lembretes de Hoje",
+    "empty": "Sem lembretes",
+    "taken": "Tomado",
+    "pending": "Pendente"
+  },
+  "medication": {
+    "addTitle": "➕ Adicionar Medicamento",
+    "name": "💊 Nome do Medicamento",
+    "namePlaceholder": "ex: Nifedipina ER",
+    "dosage": "📏 Dosagem",
+    "dosagePlaceholder": "ex: 30mg",
+    "frequency": "⏰ Frequência",
+    "times": "🕐 Horários",
+    "timesPlaceholder": "ex: 08:00, 20:00",
+    "notes": "📝 Notas",
+    "notesPlaceholder": "ex: Tomar com comida",
+    "addBtn": "Adicionar",
+    "resetBtn": "Resetar",
+    "listTitle": "📋 Meus Medicamentos",
+    "empty": "Sem medicamentos",
+    "added": "Medicamento adicionado!",
+    "deleted": "Medicamento excluído!"
+  },
+  "frequency": {
+    "once": "Uma vez por dia",
+    "twice": "Duas vezes por dia",
+    "three": "Três vezes por dia"
+  },
+  "shape": {
+    "title": "🔍 Reconhecimento de Forma",
+    "desc": "Clique ou use a câmera para identificar",
+    "cameraBtn": "Tirar Foto",
+    "manualSelect": "Seleção Manual",
+    "round": "Redondo",
+    "oval": "Oval",
+    "capsule": "Cápsula",
+    "tablet": "Tableta",
+    "coated": "Revestido",
+    "diamond": "Losango"
+  },
+  "history": {
+    "title": "📋 Histórico de Alterações",
+    "desc": "Todas as alterações são registradas",
+    "empty": "Sem histórico",
+    "create": "Criado",
+    "delete": "Excluído",
+    "modify": "Modificado"
+  },
+  "camera": {
+    "title": "📷 Foto para Reconhecimento",
+    "hint": "Coloque o medicamento no quadro",
+    "accessing": "Iniciando câmera...",
+    "accessError": "Não é possível acessar a câmera",
+    "quickRecognize": "Reconhecimento rápido:",
+    "cameraUnavailable": "📷 Câmera não disponível",
+    "useManualSelect": "🔷 Usar seleção manual"
+  },
+  "recognition": {
+    "analyzing": "Analisando forma...",
+    "result": "Resultado",
+    "confidence": "Confiança",
+    "size": "Tamanho"
+  },
+  "commands": {
+    "addSuccess": "Adicionado",
+    "queryResult": "Total",
+    "deleteSuccess": "Excluído",
+    "todayStatus": "Tomado hoje",
+    "totalNeeded": "Total necessário",
+    "noMedications": "Sem medicamentos",
+    "notFound": "Medicamento não encontrado",
+    "unrecognized": "Comando não reconhecido",
+    "usage": "Comandos: adicionar, listar, excluir, hoje",
+    "deleteConfirm": "Tem certeza que deseja excluir este medicamento?",
+    "styleReset": "Estilos resetados"
+  },
+  "knowledge": {
+    "title": "📚 Base de Conhecimento",
+    "desc": "Verifique contraindicações, interações e precauções",
+    "searchPlaceholder": "Digite o nome do medicamento, ex: Aspirina",
+    "searchLabel": "🔍 Pesquisar Medicamento",
+    "contraindicationsTitle": "⚠️ Contraindicações Comuns",
+    "interactionsTitle": "💊 Interações Medicamentosas",
+    "noResults": "Nenhuma informação encontrada",
+    "contraindicationType": "População contraindicada",
+    "interactionsWith": "Com",
+    "riskLevel": "Nível de risco",
+    "highRisk": "Alto risco",
+    "mediumRisk": "Risco médio",
+    "lowRisk": "Baixo risco",
+    "precautions": "✅ Precauções",
+    "sideEffects": "Efeitos colaterais possíveis",
+    "genericName": "Nome genérico",
+    "category": "Categoria"
+  },
+  "notification": {
+    "title": "🔔 Configurações de Notificação",
+    "desc": "Configurar notificações para familiares",
+    "familyName": "👤 Nome do Familiar",
+    "familyNamePlaceholder": "ex: Sr. Zhang",
+    "familyPhone": "📱 Telefone",
+    "familyPhonePlaceholder": "ex: 13800138000",
+    "familyEmail": "📧 Email",
+    "familyEmailPlaceholder": "ex: zhang@example.com",
+    "notificationMethods": "📨 Métodos de Notificação",
+    "smsNotification": "📱 Notificação SMS",
+    "emailNotification": "📧 Notificação por email",
+    "pushNotification": "🔔 Notificação Push",
+    "notificationTiming": "⏰ Momento da Notificação",
+    "missedReminder": "❌ Lembrete de dose perdida (30 min após)",
+    "upcomingReminder": "⏰ Lembrete antes de tomar (15 min antes)",
+    "lowStockReminder": "📦 Lembrete de estoque baixo",
+    "saveBtn": "💾 Salvar",
+    "saveSuccess": "✅ Configuração salva!",
+    "saved": "Configuração salva"
+  },
+  "security": {
+    "warning": "⚠️ Aviso de Segurança",
+    "insecureAccess": "Acessando via <strong>{hostname}</strong>. Câmera e reconhecimento de voz requerem <strong>HTTPS</strong> ou <strong>localhost</strong>.",
+    "recommendation": "💡 Recomendação: Use <strong>https://localhost</strong> ou <strong>http://127.0.0.1</strong>",
+    "understood": "Entendido",
+    "httpsRequired": "HTTPS ou localhost necessário",
+    "voiceHTTPSRequired": "Reconhecimento de voz requer HTTPS ou localhost",
+    "voiceTextMode": "💡 Modo de entrada de texto ativado",
+    "cameraHTTPSRequired": "Método de acesso não suportado",
+    "cameraUseManual": "Câmera requer <strong>HTTPS</strong> ou <strong>localhost</strong>",
+    "useManualSelect": "🔷 Usar seleção manual"
+  },
+  "footer": "© 2026 Gerenciador Inteligente de Medicamentos"
+}

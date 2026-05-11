@@ -1,0 +1,13 @@
+{
+  "name": "smart-medication-manager",
+  "version": "1.0.0",
+  "description": "智能用药管理系统 - 老年人无障碍版",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "build": "echo 'Build completed successfully'",
+    "start": "python -m http.server 8000"
+  },
+  "keywords": ["medication", "healthcare", "elderly", "accessibility"],
+  "author": "Smart Medication Manager Team",
+  "license": "MIT"
+}

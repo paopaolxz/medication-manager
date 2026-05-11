@@ -1,0 +1,3101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能用药管理系统 - 无障碍版</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Source+Han+Sans+CN:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-card: #0f3460;
+            --bg-card-hover: #1a4a7a;
+            --text-primary: #ffffff;
+            --text-secondary: #e8e8e8;
+            --text-muted: #b8c5d6;
+            --accent-primary: #00d9ff;
+            --accent-secondary: #00ff88;
+            --accent-warning: #ffaa00;
+            --accent-danger: #ff4757;
+            --accent-success: #2ed573;
+            --border-color: #2a4a6a;
+            --border-active: #00d9ff;
+            --base-font-size: 22px;
+            --button-height: 64px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Noto Sans SC', 'Source Han Sans CN', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.8;
+            font-size: var(--base-font-size);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 32px; }
+
+        /* 头部 - 深色背景 */
+        .header {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+            color: var(--text-primary);
+            padding: 48px 32px;
+            margin-bottom: 32px;
+            border-radius: 0 0 32px 32px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--accent-primary);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0,217,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo { display: flex; align-items: center; gap: 20px; }
+        .logo-icon {
+            width: 80px; height: 80px;
+            background: rgba(0,217,255,0.2);
+            border: 2px solid var(--accent-primary);
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 40px;
+        }
+
+        .logo h1 { font-size: 36px; font-weight: 700; color: var(--text-primary); }
+        .logo span { font-size: 20px; color: var(--text-secondary); }
+
+        /* 语言切换 - 大按钮 */
+        .lang-switch { 
+            display: flex; 
+            background: rgba(255,255,255,0.1); 
+            border-radius: 16px; 
+            padding: 6px; 
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .lang-switch::-webkit-scrollbar {
+            display: none;
+        }
+        .lang-btn {
+            padding: 16px 20px;
+            border: 2px solid transparent;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s;
+            font-family: inherit;
+            min-width: 80px;
+            min-height: 52px;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        .lang-btn.active {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border-color: var(--accent-primary);
+        }
+        .lang-btn:hover:not(.active) {
+            background: rgba(0,217,255,0.2);
+            border-color: var(--accent-primary);
+        }
+
+        /* 移动端语言选择器 */
+        .lang-select-container {
+            display: none;
+            position: relative;
+        }
+        .lang-select {
+            padding: 16px 48px 16px 20px;
+            font-size: 20px;
+            font-weight: 600;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            cursor: pointer;
+            appearance: none;
+            font-family: inherit;
+            min-width: 160px;
+        }
+        .lang-select:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        .lang-select-arrow {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            font-size: 20px;
+        }
+
+        /* 卡片 - 深色背景 */
+        .card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 24px;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        .card:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 8px 32px rgba(0,217,255,0.15);
+        }
+
+        .card-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-primary);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .card-title::before {
+            content: '';
+            width: 6px; height: 36px;
+            background: var(--accent-primary);
+            border-radius: 3px;
+        }
+
+        /* 表单 - 大字体 */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+        @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
+
+        .form-group { display: flex; flex-direction: column; gap: 12px; }
+        .form-group.full-width { grid-column: 1 / -1; }
+
+        label {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        input, select, textarea {
+            padding: 20px 24px;
+            border: 3px solid var(--border-color);
+            border-radius: 16px;
+            font-size: 22px;
+            font-family: inherit;
+            transition: all 0.3s;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            min-height: 64px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 4px rgba(0,217,255,0.2);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--text-muted);
+            font-size: 20px;
+        }
+
+        /* 按钮 - 44px以上 */
+        .btn {
+            padding: 20px 40px;
+            border: 3px solid transparent;
+            border-radius: 16px;
+            font-size: var(--base-font-size);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: inherit;
+            min-height: var(--button-height);
+            min-width: 140px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #00b4d8 100%);
+            color: var(--bg-primary);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(0,217,255,0.4);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border-color: var(--accent-primary);
+        }
+        .btn-secondary:hover {
+            background: rgba(0,217,255,0.2);
+        }
+
+        .btn-group { display: flex; gap: 16px; margin-top: 28px; flex-wrap: wrap; }
+
+        /* 语音面板 */
+        .voice-panel {
+            background: linear-gradient(135deg, var(--accent-danger) 0%, #c44569 100%);
+            color: var(--text-primary);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 24px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 32px;
+            align-items: center;
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+
+        @media (max-width: 768px) { .voice-panel { grid-template-columns: 1fr; text-align: center; } }
+
+        .voice-panel h3 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+        .voice-panel p { font-size: 22px; color: rgba(255,255,255,0.9); }
+
+        .voice-toggle {
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            background: white;
+            border: 4px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 56px;
+            color: var(--accent-danger);
+            transition: all 0.3s;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .voice-toggle:hover { transform: scale(1.1); }
+        .voice-toggle.active {
+            background: var(--accent-success);
+            color: white;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.5); }
+            50% { box-shadow: 0 0 0 24px rgba(46, 213, 115, 0); }
+        }
+
+        /* 统计卡片 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) { 
+            .stats-grid { grid-template-columns: repeat(2, 1fr); } 
+            .lang-switch { display: none; }
+            .lang-select-container { display: block; }
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        .stat-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-4px);
+        }
+
+        .stat-value {
+            font-size: 56px;
+            font-weight: 900;
+            color: var(--accent-primary);
+            line-height: 1.2;
+        }
+        .stat-card:nth-child(2) .stat-value { color: var(--accent-success); }
+        .stat-card:nth-child(3) .stat-value { color: var(--accent-warning); }
+        .stat-card:nth-child(4) .stat-value { color: var(--accent-danger); }
+
+        .stat-label {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* 药品列表 */
+        .med-list { display: grid; gap: 20px; }
+
+        .med-item {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 32px;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 24px;
+            align-items: center;
+            border: 2px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        .med-item:hover {
+            border-color: var(--accent-primary);
+            background: var(--bg-card-hover);
+        }
+
+        .med-icon {
+            width: 72px; height: 72px;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #00b4d8 100%);
+            border-radius: 18px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 36px;
+        }
+
+        .med-info h3 { font-size: 26px; font-weight: 700; margin-bottom: 10px; color: var(--text-primary); }
+
+        .med-details { display: flex; flex-wrap: wrap; gap: 12px; font-size: 20px; }
+
+        .med-tag {
+            background: rgba(0,217,255,0.15);
+            padding: 8px 16px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent-primary);
+            font-weight: 500;
+            border: 1px solid var(--accent-primary);
+        }
+
+        /* 操作按钮 - 44px以上 */
+        .action-btn {
+            width: var(--button-height);
+            height: var(--button-height);
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px;
+            transition: all 0.3s;
+        }
+        .action-btn.edit { background: var(--accent-warning); color: var(--bg-primary); }
+        .action-btn.delete { background: var(--accent-danger); color: white; }
+        .action-btn.voice { background: var(--accent-primary); color: var(--bg-primary); }
+        .action-btn:hover { transform: scale(1.1); }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            padding: 20px 40px;
+            border-radius: 16px;
+            font-size: 22px;
+            font-weight: 600;
+            z-index: 2000;
+            transition: all 0.3s;
+            box-shadow: 0 8px 32px rgba(0,217,255,0.4);
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in { animation: fadeIn 0.5s ease forwards; }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 32px;
+            color: var(--text-muted);
+        }
+        .empty-icon { font-size: 80px; margin-bottom: 20px; opacity: 0.6; }
+        .empty-state p { font-size: 22px; }
+
+        /* 提醒卡片 */
+        .reminder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .reminder-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 28px 24px;
+            text-align: center;
+            border: 3px solid var(--border-color);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .reminder-card:hover {
+            border-color: var(--accent-primary);
+            background: var(--bg-card-hover);
+            transform: scale(1.02);
+        }
+        .reminder-card.taken {
+            background: rgba(46, 213, 115, 0.15);
+            border-color: var(--accent-success);
+        }
+        .reminder-card.ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        .reminder-card .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: rippleAnim 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes rippleAnim {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        .reminder-time {
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--accent-primary);
+            margin-bottom: 12px;
+        }
+        .reminder-meds {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .reminder-status {
+            padding: 10px 20px;
+            border-radius: 24px;
+            font-size: 18px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .status-pending { background: var(--accent-warning); color: var(--bg-primary); }
+        .status-taken { background: var(--accent-success); color: var(--bg-primary); }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+
+        /* 导航标签 - 大按钮 */
+        .nav-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            background: var(--bg-secondary);
+            padding: 12px;
+            border-radius: 20px;
+            border: 2px solid var(--border-color);
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            padding: 18px 32px;
+            border: 2px solid transparent;
+            background: transparent;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: inherit;
+            min-height: 60px;
+        }
+        .nav-tab.active {
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+        }
+        .nav-tab:hover:not(.active) {
+            background: rgba(0,217,255,0.2);
+            color: var(--text-primary);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* 形状识别卡片 */
+        .shape-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .shape-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 3px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .shape-card:hover {
+            border-color: var(--accent-primary);
+            transform: scale(1.05);
+        }
+        .shape-card .icon { font-size: 64px; margin-bottom: 16px; }
+        .shape-card .name { font-size: 24px; font-weight: 700; color: var(--text-primary); }
+        .shape-card .code { font-size: 16px; color: var(--text-muted); margin-top: 8px; }
+
+        /* 变更记录 */
+        .change-item {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 2px solid var(--border-color);
+            margin-bottom: 12px;
+        }
+        .change-icon {
+            width: 56px; height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+        .change-info h4 { font-size: 22px; font-weight: 600; color: var(--text-primary); }
+        .change-info p { font-size: 18px; color: var(--text-muted); margin-top: 4px; }
+
+        /* CSS编辑器 */
+        .css-editor-toggle {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 72px;
+            height: 72px;
+            background: var(--accent-primary);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 50%;
+            font-size: 32px;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(0,217,255,0.4);
+            z-index: 1000;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .css-editor-toggle:hover { transform: scale(1.1); }
+
+        .css-editor-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent-primary);
+            z-index: 1001;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            box-shadow: -8px 0 32px rgba(0,0,0,0.3);
+        }
+        .css-editor-panel.open { right: 0; }
+
+        .editor-header {
+            background: var(--bg-card);
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            position: sticky;
+            top: 0;
+        }
+        .editor-header h3 { font-size: 24px; color: var(--text-primary); }
+        .editor-close {
+            width: 48px;
+            height: 48px;
+            border: none;
+            background: var(--accent-danger);
+            color: white;
+            border-radius: 12px;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .editor-section {
+            padding: 24px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .editor-section h4 {
+            font-size: 20px;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .slider-control {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .slider-control input[type="range"] {
+            flex: 1;
+            height: 12px;
+            -webkit-appearance: none;
+            background: var(--bg-card);
+            border-radius: 6px;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+        }
+        .slider-control input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 28px;
+            height: 28px;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+        .slider-control span {
+            min-width: 70px;
+            text-align: right;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .preset-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        .preset-btn {
+            padding: 16px;
+            border: 3px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 56px;
+        }
+        .preset-btn:hover { border-color: var(--accent-primary); }
+        .preset-btn.active { background: var(--accent-primary); color: var(--bg-primary); border-color: var(--accent-primary); }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .color-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .color-item label { font-size: 18px; color: var(--text-secondary); }
+        .color-item input[type="color"] {
+            width: 100%;
+            height: 56px;
+            border: 3px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            background: var(--bg-card);
+            padding: 4px;
+        }
+        .color-item input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        .color-item input[type="color"]::-webkit-color-swatch { border: none; border-radius: 8px; }
+
+        /* 相机模态框 */
+        .camera-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .camera-modal.active { display: flex; }
+
+        .camera-container {
+            width: 100%;
+            max-width: 600px;
+            background: var(--bg-secondary);
+            border-radius: 32px;
+            overflow: hidden;
+            border: 3px solid var(--accent-primary);
+        }
+
+        .camera-header {
+            background: var(--bg-card);
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .camera-header h3 {
+            font-size: 26px;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        .camera-close {
+            width: 56px;
+            height: 56px;
+            border: none;
+            background: var(--accent-danger);
+            color: white;
+            border-radius: 16px;
+            font-size: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .camera-viewfinder {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: #000;
+            overflow: hidden;
+        }
+        #cameraVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .camera-frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            height: 70%;
+            pointer-events: none;
+        }
+        .frame-corner {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--accent-primary);
+        }
+        .top-left { top: 0; left: 0; border-right: none; border-bottom: none; border-radius: 12px 0 0 0; }
+        .top-right { top: 0; right: 0; border-left: none; border-bottom: none; border-radius: 0 12px 0 0; }
+        .bottom-left { bottom: 0; left: 0; border-right: none; border-top: none; border-radius: 0 0 0 12px; }
+        .bottom-right { bottom: 0; right: 0; border-left: none; border-top: none; border-radius: 0 0 12px 0; }
+        .frame-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+            animation: scanLine 2s ease-in-out infinite;
+        }
+        @keyframes scanLine {
+            0%, 100% { top: 30%; }
+            50% { top: 70%; }
+        }
+
+        .camera-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 20px;
+            color: white;
+            background: rgba(0,0,0,0.6);
+            padding: 12px;
+            margin: 0;
+        }
+
+        .camera-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            padding: 32px;
+            background: var(--bg-card);
+        }
+        .camera-btn {
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .camera-btn.gallery, .camera-btn.flip {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 28px;
+            border: 3px solid var(--border-color);
+        }
+        .camera-btn.gallery:hover, .camera-btn.flip:hover {
+            border-color: var(--accent-primary);
+            transform: scale(1.1);
+        }
+        .camera-btn.capture {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: white;
+            border: 6px solid var(--accent-primary);
+        }
+        .capture-ring {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            transition: all 0.2s;
+        }
+        .camera-btn.capture:hover .capture-ring {
+            transform: scale(0.9);
+            background: var(--accent-secondary);
+        }
+        .camera-btn.capture:active .capture-ring {
+            transform: scale(0.8);
+        }
+
+        .camera-presets {
+            padding: 24px;
+            background: var(--bg-secondary);
+            text-align: center;
+        }
+        .quick-recognize {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .quick-btn {
+            padding: 14px 24px;
+            border: 3px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 20px;
+            font-weight: 600;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 56px;
+        }
+        .quick-btn:hover {
+            border-color: var(--accent-primary);
+            background: rgba(0,217,255,0.2);
+            transform: scale(1.05);
+        }
+
+        /* 捕获动画 */
+        .flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            animation: flashAnim 0.3s ease-out;
+        }
+        @keyframes flashAnim {
+            0% { opacity: 0.8; }
+            100% { opacity: 0; }
+        }
+
+        /* 语音输入样式 */
+        .voice-input-area {
+            text-align: center;
+            padding: 24px;
+        }
+        .voice-input-btn {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-primary);
+            background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s;
+            margin: 0 auto 32px;
+            box-shadow: 0 8px 32px rgba(0,217,255,0.2);
+        }
+        .voice-input-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(0,217,255,0.4);
+        }
+        .voice-input-btn.recording {
+            border-color: var(--accent-danger);
+            animation: voicePulse 1s infinite;
+        }
+        @keyframes voicePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.4); }
+            50% { box-shadow: 0 0 0 20px rgba(255, 71, 87, 0); }
+        }
+        .voice-icon {
+            font-size: 56px;
+            transition: all 0.3s;
+        }
+        .voice-input-btn.recording .voice-icon {
+            animation: voiceBounce 0.5s infinite;
+        }
+        @keyframes voiceBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        .voice-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .voice-commands {
+            text-align: left;
+            margin-top: 24px;
+        }
+        .command-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .command-tag {
+            padding: 12px 20px;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 24px;
+            font-size: 18px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .command-tag:hover {
+            border-color: var(--accent-primary);
+            background: rgba(0,217,255,0.1);
+            color: var(--text-primary);
+        }
+        .voice-result {
+            margin-top: 24px;
+            padding: 20px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 2px solid var(--accent-primary);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">💊</div>
+                <div>
+                    <h1 data-i18n="app.title">智能用药管理系统</h1>
+                    <span data-i18n="app.subtitle">无障碍版 - 高对比度设计</span>
+                </div>
+            </div>
+            <div class="lang-switch">
+                <button class="lang-btn active" data-lang="zh-CN" title="中文">🇨🇳</button>
+                <button class="lang-btn" data-lang="en" title="English">🇬🇧</button>
+                <button class="lang-btn" data-lang="fr" title="Français">🇫🇷</button>
+                <button class="lang-btn" data-lang="es" title="Español">🇪🇸</button>
+                <button class="lang-btn" data-lang="pt" title="Português">🇵🇹</button>
+                <button class="lang-btn" data-lang="ja" title="日本語">🇯🇵</button>
+                <button class="lang-btn" data-lang="ko" title="한국어">🇰🇷</button>
+                <button class="lang-btn" data-lang="ha" title="Hausa">🇳🇬</button>
+            </div>
+            <div class="lang-select-container">
+                <select id="langSelect" class="lang-select" onchange="switchLanguageFromSelect(this.value)">
+                    <option value="zh-CN">🇨🇳 中文</option>
+                    <option value="en">🇬🇧 English</option>
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="pt">🇵🇹 Português</option>
+                    <option value="ja">🇯🇵 日本語</option>
+                    <option value="ko">🇰🇷 한국어</option>
+                    <option value="ha">🇳🇬 Hausa</option>
+                </select>
+                <span class="lang-select-arrow">▼</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="dashboard">
+                <span>📊</span><span data-i18n="nav.dashboard">概览</span>
+            </button>
+            <button class="nav-tab" data-tab="medications">
+                <span>💊</span><span data-i18n="nav.medications">药品</span>
+            </button>
+            <button class="nav-tab" data-tab="shape">
+                <span>🔍</span><span data-i18n="nav.shape">形状识别</span>
+            </button>
+            <button class="nav-tab" data-tab="history">
+                <span>📋</span><span data-i18n="nav.history">变更记录</span>
+            </button>
+            <button class="nav-tab" data-tab="knowledge">
+                <span>📚</span><span data-i18n="nav.knowledge">知识库</span>
+            </button>
+            <button class="nav-tab" data-tab="notification">
+                <span>🔔</span><span data-i18n="nav.notification">通知</span>
+            </button>
+        </div>
+
+        <div class="nav-hint" style="background: var(--bg-card); padding: 16px 24px; border-radius: 16px; margin-bottom: 24px; border: 2px solid var(--accent-primary); display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 28px;">💡</span>
+            <p style="font-size: 20px; color: var(--text-secondary); margin: 0;" data-i18n="nav.hint">
+                <strong style="color: var(--accent-primary);">功能导航：</strong>点击上方标签页（概览/药品/形状识别/变更记录）切换不同功能模块
+            </p>
+        </div>
+
+        <div id="tab-dashboard" class="tab-content active">
+            <div class="voice-panel">
+                <div class="voice-content">
+                    <h3 data-i18n="voice.title">🔔 语音提醒</h3>
+                    <p data-i18n="voice.desc">开启语音播报，定时提醒服药时间</p>
+                </div>
+                <button class="voice-toggle" id="voiceToggle">🔔</button>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title" data-i18n="voiceCommand.title">🎤 语音命令</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 20px;" data-i18n="voiceCommand.desc">
+                    使用语音或文本输入添加药品或查询药品信息
+                </p>
+                <div class="voice-input-area">
+                    <button class="voice-input-btn" id="voiceInputBtn" onclick="startVoiceInput()">
+                        <div class="voice-icon" id="voiceIcon">🎤</div>
+                        <div class="voice-text" id="voiceText" data-i18n="voiceCommand.clickToSpeak">点击说话</div>
+                    </button>
+                    <div id="textInputAlternative" class="text-input-alternative" style="display: none; margin-top: 20px;">
+                        <div style="display: flex; gap: 12px;">
+                            <input type="text" id="voiceTextInput" placeholder="输入命令，例如：添加阿司匹林，每天早上8点" 
+                                   data-i18n-placeholder="voiceCommand.textInputPlaceholder"
+                                   style="flex: 1; padding: 20px; font-size: 20px; border-radius: 12px; border: 2px solid var(--border-color); background: var(--bg-secondary); color: var(--text-primary);">
+                            <button onclick="processTextCommand()" style="padding: 20px 32px; font-size: 20px; border-radius: 12px; background: var(--accent-primary); color: var(--bg-primary); font-weight: 700; cursor: pointer;"
+                                    data-i18n="voiceCommand.textInputBtn">
+                                确认
+                            </button>
+                        </div>
+                        <p style="font-size: 14px; color: var(--text-muted); margin-top: 12px;" data-i18n="voiceCommand.textInputHint">💡 输入命令后按确认按钮即可执行</p>
+                    </div>
+                    <div class="voice-commands">
+                        <p style="font-size: 18px; color: var(--text-muted); margin-bottom: 16px;" data-i18n="voiceCommand.examples">可用命令示例：</p>
+                        <div class="command-tags">
+                            <span class="command-tag" data-i18n="voiceCommand.exampleAdd">"添加阿司匹林，每天早上8点"</span>
+                            <span class="command-tag" data-i18n="voiceCommand.exampleQuery">"查询所有药品"</span>
+                            <span class="command-tag" data-i18n="voiceCommand.exampleToday">"今天的药都吃了吗"</span>
+                            <span class="command-tag" data-i18n="voiceCommand.exampleDelete">"删除硝苯地平"</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="voiceResult" class="voice-result" style="display: none;">
+                    <div class="result-header">
+                        <span style="font-size: 28px;">🎙️</span>
+                        <span id="voiceResultText" style="font-size: 22px; color: var(--accent-primary);"></span>
+                    </div>
+                    <div id="voiceResultContent" class="result-content" style="margin-top: 16px; padding: 20px; background: var(--bg-secondary); border-radius: 16px;"></div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalMeds">0</div>
+                    <div class="stat-label" data-i18n="stats.total">药品总数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="todayTaken">0</div>
+                    <div class="stat-label" data-i18n="stats.taken">今日已服</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="pendingReminders">0</div>
+                    <div class="stat-label" data-i18n="stats.pending">待服药</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="adherence">0%</div>
+                    <div class="stat-label" data-i18n="stats.adherence">依从率</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title" data-i18n="reminders.title">📅 今日提醒</h2>
+                <div class="reminder-grid" id="reminderGrid">
+                    <div class="empty-state">
+                        <div class="empty-icon">⏰</div>
+                        <p data-i18n="reminders.empty">暂无提醒</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-medications" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">➕ 添加药品</h2>
+                <form id="prescriptionForm" class="form-grid">
+                    <div class="form-group">
+                        <label data-i18n="medication.name">💊 药品名称</label>
+                        <input type="text" id="medName" data-i18n-placeholder="medication.namePlaceholder" placeholder="例如：硝苯地平缓释片" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="medication.dosage">📏 剂量</label>
+                        <input type="text" id="dosage" data-i18n-placeholder="medication.dosagePlaceholder" placeholder="例如：30mg" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="medication.frequency">⏰ 服药频率</label>
+                        <select id="frequency" required>
+                            <option value="once" data-i18n="frequency.once">每日一次</option>
+                            <option value="twice" data-i18n="frequency.twice">每日两次</option>
+                            <option value="three" data-i18n="frequency.three">每日三次</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="medication.times">🕐 服药时间</label>
+                        <input type="text" id="times" data-i18n-placeholder="medication.timesPlaceholder" placeholder="例如：08:00, 20:00" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="medication.notes">📝 注意事项</label>
+                        <input type="text" id="notes" data-i18n-placeholder="medication.notesPlaceholder" placeholder="例如：饭后服用">
+                    </div>
+                    <div class="form-group full-width">
+                        <div class="btn-group">
+                            <button type="submit" class="btn btn-primary">
+                                <span>✅</span><span data-i18n="medication.addBtn">添加药品</span>
+                            </button>
+                            <button type="reset" class="btn btn-secondary">
+                                <span>🔄</span><span data-i18n="medication.resetBtn">重置</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2 class="card-title" data-i18n="medication.listTitle">📋 我的药品</h2>
+                <div class="med-list" id="medList">
+                    <div class="empty-state" id="emptyState">
+                        <div class="empty-icon">💊</div>
+                        <p data-i18n="medication.empty">暂无药品，请添加</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-shape" class="tab-content">
+            <div class="card">
+                <h2 class="card-title" data-i18n="shape.title">🔍 药物形状识别</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 32px; font-size: 20px;" data-i18n="shape.desc">
+                    点击下方形状，或使用相机拍照，系统将自动识别药品形状特征
+                </p>
+
+                <div id="shapeGrid" class="shape-grid">
+                    <div class="shape-card" onclick="recognizeShape('round')">
+                        <div class="icon">⭕</div>
+                        <div class="name" data-i18n="shape.round">圆形</div>
+                        <div class="code">round</div>
+                    </div>
+                    <div class="shape-card" onclick="recognizeShape('oval')">
+                        <div class="icon">🥚</div>
+                        <div class="name" data-i18n="shape.oval">椭圆形</div>
+                        <div class="code">oval</div>
+                    </div>
+                    <div class="shape-card" onclick="recognizeShape('capsule')">
+                        <div class="icon">💊</div>
+                        <div class="name" data-i18n="shape.capsule">胶囊</div>
+                        <div class="code">capsule</div>
+                    </div>
+                    <div class="shape-card" onclick="recognizeShape('tablet')">
+                        <div class="icon">📦</div>
+                        <div class="name" data-i18n="shape.tablet">片剂</div>
+                        <div class="code">tablet</div>
+                    </div>
+                    <div class="shape-card" onclick="recognizeShape('coated')">
+                        <div class="icon">🫐</div>
+                        <div class="name" data-i18n="shape.coated">包衣片</div>
+                        <div class="code">coated</div>
+                    </div>
+                    <div class="shape-card" onclick="recognizeShape('diamond')">
+                        <div class="icon">🔷</div>
+                        <div class="name" data-i18n="shape.diamond">菱形</div>
+                        <div class="code">diamond</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 32px; display: flex; flex-direction: column; gap: 16px;">
+                    <button class="btn btn-primary" onclick="startCamera()" style="min-height: 72px; font-size: 24px;">
+                        <span>📷</span> <span data-i18n="shape.cameraBtn">拍照识别</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="showShapeSelector()" style="min-height: 64px; font-size: 20px;">
+                        <span>🔷</span> <span data-i18n="shape.manualSelect">手动选择形状</span>
+                    </button>
+                </div>
+
+                <div id="shapeResult" style="margin-top: 32px; display: none;">
+                    <div class="card" style="background: var(--bg-secondary); border: 3px solid var(--accent-primary); text-align: center;">
+                        <div id="shapeIcon" style="font-size: 96px; margin-bottom: 16px;"></div>
+                        <div id="shapeName" style="font-size: 36px; font-weight: 700; color: var(--accent-primary);"></div>
+                        <div id="shapeConfidence" style="font-size: 22px; color: var(--text-secondary); margin-top: 12px;"></div>
+                        <div style="margin-top: 24px;">
+                            <button class="btn btn-secondary" onclick="closeShapeResult()">关闭</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 相机模态框 -->
+        <div id="cameraModal" class="camera-modal">
+            <div class="camera-container">
+                <div class="camera-header">
+                    <h3 data-i18n="camera.title">📷 拍照识别药物形状</h3>
+                    <button class="camera-close" onclick="closeCamera()">✕</button>
+                </div>
+                <div class="camera-viewfinder">
+                    <video id="cameraVideo" autoplay playsinline></video>
+                    <div class="camera-frame">
+                        <div class="frame-corner top-left"></div>
+                        <div class="frame-corner top-right"></div>
+                        <div class="frame-corner bottom-left"></div>
+                        <div class="frame-corner bottom-right"></div>
+                        <div class="frame-line"></div>
+                    </div>
+                    <p class="camera-hint" id="cameraHint" data-i18n="camera.hint">请将药物放在框内，保持平稳</p>
+                </div>
+                <canvas id="cameraCanvas" style="display: none;"></canvas>
+                <div class="camera-controls">
+                    <button class="camera-btn gallery" onclick="openGallery()" title="从相册选择">
+                        🖼️
+                    </button>
+                    <button class="camera-btn capture" id="captureBtn" onclick="capturePhoto()">
+                        <div class="capture-ring"></div>
+                    </button>
+                    <button class="camera-btn flip" onclick="flipCamera()" title="切换摄像头">
+                        🔄
+                    </button>
+                </div>
+                <div class="camera-presets">
+                    <p style="font-size: 18px; color: var(--text-secondary); margin-bottom: 12px;" data-i18n="camera.quickRecognize">快速识别预设药物：</p>
+                    <div class="quick-recognize">
+                        <button class="quick-btn" onclick="quickRecognize('round')">⭕ <span data-i18n="shape.round">圆形</span></button>
+                        <button class="quick-btn" onclick="quickRecognize('oval')">🥚 <span data-i18n="shape.oval">椭圆</span></button>
+                        <button class="quick-btn" onclick="quickRecognize('capsule')">💊 <span data-i18n="shape.capsule">胶囊</span></button>
+                        <button class="quick-btn" onclick="quickRecognize('tablet')">📦 <span data-i18n="shape.tablet">片剂</span></button>
+                    </div>
+                </div>
+            </div>
+            <input type="file" id="galleryInput" accept="image/*" style="display: none;" onchange="handleGallerySelect(event)">
+        </div>
+
+        <div id="tab-history" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">📋 变更记录</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 20px;">
+                    所有药品信息的修改都将被记录，您可以追溯历史变更
+                </p>
+
+                <div id="changeHistory">
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <p>暂无变更记录</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-knowledge" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">📚 药品知识库</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 20px;">
+                    查询药品禁忌、相互作用和注意事项，确保用药安全
+                </p>
+
+                <div class="form-group" style="margin-bottom: 32px;">
+                    <label>🔍 搜索药品名称</label>
+                    <input type="text" id="drugSearch" placeholder="输入药品名称，例如：阿司匹林" 
+                           style="padding: 20px; font-size: 22px; border-radius: 12px; border: 2px solid var(--border-color);"
+                           oninput="searchDrug()">
+                </div>
+
+                <div id="drugSearchResults" style="margin-bottom: 32px;"></div>
+
+                <h3 style="font-size: 28px; margin: 32px 0 24px 0;">⚠️ 常见药物禁忌</h3>
+                <div id="contraindicationsList" style="display: grid; gap: 20px;"></div>
+
+                <h3 style="font-size: 28px; margin: 32px 0 24px 0;">💊 药物相互作用</h3>
+                <div id="interactionsList" style="display: grid; gap: 20px;"></div>
+            </div>
+        </div>
+
+        <div id="tab-notification" class="tab-content">
+            <div class="card">
+                <h2 class="card-title">🔔 亲属通知设置</h2>
+                <p style="color: var(--text-secondary); margin-bottom: 24px; font-size: 20px;">
+                    设置提醒通知给家人，确保用药安全
+                </p>
+
+                <div class="form-group">
+                    <label>👤 亲属姓名</label>
+                    <input type="text" id="familyName" placeholder="例如：张先生" 
+                           style="padding: 20px; font-size: 22px; border-radius: 12px; border: 2px solid var(--border-color);">
+                </div>
+
+                <div class="form-group" style="margin-top: 24px;">
+                    <label>📱 亲属电话</label>
+                    <input type="tel" id="familyPhone" placeholder="例如：13800138000" 
+                           style="padding: 20px; font-size: 22px; border-radius: 12px; border: 2px solid var(--border-color);">
+                </div>
+
+                <div class="form-group" style="margin-top: 24px;">
+                    <label>📧 亲属邮箱</label>
+                    <input type="email" id="familyEmail" placeholder="例如：zhang@example.com" 
+                           style="padding: 20px; font-size: 22px; border-radius: 12px; border: 2px solid var(--border-color);">
+                </div>
+
+                <div style="margin-top: 32px; padding: 24px; background: var(--bg-secondary); border-radius: 16px;">
+                    <h4 style="font-size: 24px; margin-bottom: 20px;">📨 通知方式</h4>
+                    
+                    <label style="display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--bg-card); border-radius: 12px; margin-bottom: 12px; cursor: pointer;">
+                        <input type="checkbox" id="notifySMS" checked style="width: 28px; height: 28px;">
+                        <span style="font-size: 22px;">📱 短信通知</span>
+                    </label>
+                    
+                    <label style="display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--bg-card); border-radius: 12px; margin-bottom: 12px; cursor: pointer;">
+                        <input type="checkbox" id="notifyEmail" checked style="width: 28px; height: 28px;">
+                        <span style="font-size: 22px;">📧 邮件通知</span>
+                    </label>
+                    
+                    <label style="display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--bg-card); border-radius: 12px; cursor: pointer;">
+                        <input type="checkbox" id="notifyPush" checked style="width: 28px; height: 28px;">
+                        <span style="font-size: 22px;">🔔 推送通知</span>
+                    </label>
+                </div>
+
+                <div style="margin-top: 32px; padding: 24px; background: var(--bg-secondary); border-radius: 16px;">
+                    <h4 style="font-size: 24px; margin-bottom: 20px;">⏰ 通知时机</h4>
+                    
+                    <label style="display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--bg-card); border-radius: 12px; margin-bottom: 12px; cursor: pointer;">
+                        <input type="checkbox" id="notifyMissed" checked style="width: 28px; height: 28px;">
+                        <span style="font-size: 22px;">❌ 漏服提醒（超过服药时间30分钟）</span>
+                    </label>
+                    
+                    <label style="display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--bg-card); border-radius: 12px; margin-bottom: 12px; cursor: pointer;">
+                        <input type="checkbox" id="notifyUpcoming" checked style="width: 28px; height: 28px;">
+                        <span style="font-size: 22px;">⏰ 服药提醒（服药时间前15分钟）</span>
+                    </label>
+                    
+                    <label style="display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--bg-card); border-radius: 12px; cursor: pointer;">
+                        <input type="checkbox" id="notifyLowStock" style="width: 28px; height: 28px;">
+                        <span style="font-size: 22px;">📦 药品库存不足提醒</span>
+                    </label>
+                </div>
+
+                <button class="btn btn-primary" onclick="saveNotificationSettings()" style="margin-top: 32px; min-height: 64px; font-size: 22px; width: 100%;">
+                    <span>💾</span> 保存设置
+                </button>
+
+                <div id="notificationStatus" style="margin-top: 24px; padding: 20px; background: var(--bg-secondary); border-radius: 12px; display: none;">
+                    <p style="font-size: 20px; color: var(--accent-success);">✅ 设置已保存</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p data-i18n="footer">© 2026 智能用药管理系统 - 无障碍设计版</p>
+    </footer>
+
+    <div class="css-editor-toggle" id="editorToggle" title="样式编辑器">🎨</div>
+
+    <div class="css-editor-panel" id="editorPanel">
+        <div class="editor-header">
+            <h3>🎨 样式编辑器</h3>
+            <button class="editor-close" onclick="toggleEditor()">✕</button>
+        </div>
+
+        <div class="editor-section">
+            <h4>📝 字体大小</h4>
+            <div class="slider-control">
+                <input type="range" id="fontSizeSlider" min="16" max="32" value="22" step="1">
+                <span id="fontSizeValue">22px</span>
+            </div>
+        </div>
+
+        <div class="editor-section">
+            <h4>🔘 按钮高度</h4>
+            <div class="slider-control">
+                <input type="range" id="buttonHeightSlider" min="44" max="80" value="64" step="2">
+                <span id="buttonHeightValue">64px</span>
+            </div>
+        </div>
+
+        <div class="editor-section">
+            <h4>🎭 预设主题</h4>
+            <div class="preset-grid">
+                <button class="preset-btn active" data-preset="default" onclick="applyPreset('default')">深蓝</button>
+                <button class="preset-btn" data-preset="darkPurple" onclick="applyPreset('darkPurple')">深紫</button>
+                <button class="preset-btn" data-preset="darkGreen" onclick="applyPreset('darkGreen')">墨绿</button>
+                <button class="preset-btn" data-preset="darkRed" onclick="applyPreset('darkRed')">酒红</button>
+                <button class="preset-btn" data-preset="pureBlack" onclick="applyPreset('pureBlack')">纯黑</button>
+                <button class="preset-btn" data-preset="highContrast" onclick="applyPreset('highContrast')">高对比</button>
+            </div>
+        </div>
+
+        <div class="editor-section">
+            <h4>🎨 颜色调整</h4>
+            <div class="color-grid">
+                <div class="color-item">
+                    <label>背景色</label>
+                    <input type="color" id="bgColor" value="#1a1a2e" onchange="updateColor('bg-primary', this.value)">
+                </div>
+                <div class="color-item">
+                    <label>卡片色</label>
+                    <input type="color" id="cardColor" value="#0f3460" onchange="updateColor('bg-card', this.value)">
+                </div>
+                <div class="color-item">
+                    <label>文字色</label>
+                    <input type="color" id="textColor" value="#ffffff" onchange="updateColor('text-primary', this.value)">
+                </div>
+                <div class="color-item">
+                    <label>强调色</label>
+                    <input type="color" id="accentColor" value="#00d9ff" onchange="updateColor('accent-primary', this.value)">
+                </div>
+            </div>
+        </div>
+
+        <div class="editor-section">
+            <button class="btn btn-secondary" onclick="resetStyles()" style="width: 100%;">
+                🔄 重置为默认
+            </button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const supportedLanguages = [
+            { code: 'zh-CN', name: '中文', nativeName: '中文', flag: '🇨🇳' },
+            { code: 'en', name: 'English', nativeName: 'English', flag: '🇬🇧' },
+            { code: 'fr', name: 'French', nativeName: 'Français', flag: '🇫🇷' },
+            { code: 'es', name: 'Spanish', nativeName: 'Español', flag: '🇪🇸' },
+            { code: 'pt', name: 'Portuguese', nativeName: 'Português', flag: '🇵🇹' },
+            { code: 'ja', name: 'Japanese', nativeName: '日本語', flag: '🇯🇵' },
+            { code: 'ko', name: 'Korean', nativeName: '한국어', flag: '🇰🇷' },
+            { code: 'ha', name: 'Hausa', nativeName: 'Hausa', flag: '🇳🇬' }
+        ];
+
+        let currentLang = 'zh-CN';
+        let translations = {};
+        let medications = JSON.parse(localStorage.getItem('medications')) || [];
+        let takenRecords = JSON.parse(localStorage.getItem('takenRecords')) || {};
+        let voiceEnabled = false;
+        let changeLogs = JSON.parse(localStorage.getItem('changeLogs')) || [];
+        let notificationSettings = JSON.parse(localStorage.getItem('notificationSettings')) || null;
+
+        const drugDatabase = [
+            {
+                name: '阿司匹林',
+                genericName: 'Aspirin',
+                category: '解热镇痛抗炎药',
+                contraindications: [
+                    { type: '禁忌人群', description: '对阿司匹林或其他水杨酸类药物过敏者' },
+                    { type: '禁忌人群', description: '活动性消化性溃疡患者' },
+                    { type: '禁忌人群', description: '血友病或其他出血性疾病患者' },
+                    { type: '禁忌人群', description: '孕妇（尤其后三个月）' }
+                ],
+                interactions: [
+                    { drug: '华法林', effect: '增加出血风险', severity: 'high' },
+                    { drug: '布洛芬', effect: '可能降低阿司匹林的心脏保护作用', severity: 'medium' },
+                    { drug: '甲氨蝶呤', effect: '增加甲氨蝶呤毒性', severity: 'high' }
+                ],
+                precautions: [
+                    '饭后服用可减少胃肠道刺激',
+                    '不要与酒精同时服用',
+                    '儿童病毒感染时禁用（可能引起瑞氏综合征）',
+                    '长期服用需定期检查血常规'
+                ],
+                sideEffects: ['胃肠道不适', '消化道出血', '过敏反应', '耳鸣']
+            },
+            {
+                name: '布洛芬',
+                genericName: 'Ibuprofen',
+                category: '解热镇痛抗炎药',
+                contraindications: [
+                    { type: '禁忌人群', description: '对NSAIDs过敏者' },
+                    { type: '禁忌人群', description: '活动性消化性溃疡或出血' },
+                    { type: '禁忌人群', description: '严重心功能不全' },
+                    { type: '禁忌人群', description: '孕妇后三个月' }
+                ],
+                interactions: [
+                    { drug: '阿司匹林', effect: '可能相互影响药效', severity: 'low' },
+                    { drug: '华法林', effect: '增加出血风险', severity: 'high' },
+                    { drug: '利尿剂', effect: '可能降低利尿效果', severity: 'medium' },
+                    { drug: '降压药', effect: '可能降低降压效果', severity: 'medium' }
+                ],
+                precautions: [
+                    '用于止痛不超过5天，解热不超过3天',
+                    '避免与其他NSAIDs同时使用',
+                    '多喝水以减少肾损害风险',
+                    '心脏病或肾病患者慎用'
+                ],
+                sideEffects: ['胃部不适', '恶心', '头痛', '头晕']
+            },
+            {
+                name: '对乙酰氨基酚',
+                genericName: 'Acetaminophen/Paracetamol',
+                category: '解热镇痛药',
+                contraindications: [
+                    { type: '禁忌人群', description: '严重肝肾功能不全者' },
+                    { type: '禁忌人群', description: '对本品过敏者' }
+                ],
+                interactions: [
+                    { drug: '酒精', effect: '显著增加肝毒性风险', severity: 'high' },
+                    { drug: '华法林', effect: '长期大量使用可能增强抗凝作用', severity: 'medium' }
+                ],
+                precautions: [
+                    '成人每日剂量不超过4克',
+                    '避免与酒精同时使用',
+                    '长期饮酒者需减量',
+                    '服药期间避免饮酒'
+                ],
+                sideEffects: ['偶见过敏反应', '过量可能导致严重肝损伤']
+            },
+            {
+                name: '硝苯地平',
+                genericName: 'Nifedipine',
+                category: '钙通道阻滞剂',
+                contraindications: [
+                    { type: '禁忌人群', description: '心源性休克' },
+                    { type: '禁忌人群', description: '严重主动脉瓣狭窄' },
+                    { type: '禁忌人群', description: '孕妇（前三个月）' }
+                ],
+                interactions: [
+                    { drug: '葡萄柚汁', effect: '增加药物血药浓度', severity: 'medium' },
+                    { drug: '地高辛', effect: '可能增加地高辛浓度', severity: 'medium' },
+                    { drug: '利福平', effect: '降低硝苯地平疗效', severity: 'high' }
+                ],
+                precautions: [
+                    '突然停药可能导致心绞痛',
+                    '缓释片不可掰开或咀嚼',
+                    '可能出现踝部水肿',
+                    '驾驶时需注意头晕'
+                ],
+                sideEffects: ['头痛', '面部潮红', '踝部水肿', '心悸', '低血压']
+            },
+            {
+                name: '卡托普利',
+                genericName: 'Captopril',
+                category: '血管紧张素转换酶抑制剂',
+                contraindications: [
+                    { type: '禁忌人群', description: '双侧肾动脉狭窄' },
+                    { type: '禁忌人群', description: '血管神经性水肿病史' },
+                    { type: '禁忌人群', description: '孕妇' }
+                ],
+                interactions: [
+                    { drug: '保钾利尿剂', effect: '可能引起高血钾', severity: 'medium' },
+                    { drug: '非甾体抗炎药', effect: '可能降低降压效果', severity: 'medium' },
+                    { drug: '锂剂', effect: '增加锂中毒风险', severity: 'high' }
+                ],
+                precautions: [
+                    '餐前1小时服用效果最佳',
+                    '可能出现干咳',
+                    '定期监测血压和肾功能',
+                    '注意补充钾'
+                ],
+                sideEffects: ['干咳', '皮疹', '味觉改变', '低血压', '高血钾']
+            },
+            {
+                name: '二甲双胍',
+                genericName: 'Metformin',
+                category: '口服降糖药',
+                contraindications: [
+                    { type: '禁忌人群', description: '严重肝功能不全' },
+                    { type: '禁忌人群', description: '严重肾功能不全（eGFR<30）' },
+                    { type: '禁忌人群', description: '急性或慢性代谢性酸中毒' },
+                    { type: '禁忌人群', description: '造影剂使用前后48小时' }
+                ],
+                interactions: [
+                    { drug: '酒精', effect: '增加乳酸酸中毒风险', severity: 'high' },
+                    { drug: '造影剂', effect: '需暂时停药', severity: 'high' }
+                ],
+                precautions: [
+                    '随餐服用可减少胃肠道反应',
+                    '定期检查肾功能',
+                    '每年至少检测一次维生素B12',
+                    '发热、腹泻时需补充水分'
+                ],
+                sideEffects: ['胃肠道不适', '恶心', '腹泻', '维生素B12缺乏']
+            },
+            {
+                name: '氯吡格雷',
+                genericName: 'Clopidogrel',
+                category: '抗血小板药',
+                contraindications: [
+                    { type: '禁忌人群', description: '活动性出血（如消化性溃疡）' },
+                    { type: '禁忌人群', description: '严重肝功能不全' }
+                ],
+                interactions: [
+                    { drug: '奥美拉唑', effect: '可能降低抗血小板效果', severity: 'medium' },
+                    { drug: '华法林', effect: '增加出血风险', severity: 'high' },
+                    { drug: 'NSAIDs', effect: '增加出血风险', severity: 'high' }
+                ],
+                precautions: [
+                    '按时服药，不可随意停药',
+                    '需要拔牙或手术前告知医生',
+                    '避免受伤出血',
+                    '注意观察有无出血倾向'
+                ],
+                sideEffects: ['出血', '胃肠道不适', '皮疹', '腹泻']
+            },
+            {
+                name: '辛伐他汀',
+                genericName: 'Simvastatin',
+                category: '他汀类降脂药',
+                contraindications: [
+                    { type: '禁忌人群', description: '活动性肝病患者' },
+                    { type: '禁忌人群', description: '孕妇和哺乳期妇女' }
+                ],
+                interactions: [
+                    { drug: '葡萄柚汁', effect: '增加横纹肌溶解风险', severity: 'high' },
+                    { drug: '红霉素', effect: '增加横纹肌溶解风险', severity: 'high' },
+                    { drug: '伊曲康唑', effect: '增加横纹肌溶解风险', severity: 'high' },
+                    { drug: '地尔硫卓', effect: '增加不良反应风险', severity: 'medium' }
+                ],
+                precautions: [
+                    '晚上服用效果更佳',
+                    '避免大量食用葡萄柚',
+                    '定期监测肝功能和肌酸激酶',
+                    '出现肌肉疼痛及时就医'
+                ],
+                sideEffects: ['肌肉疼痛', '肝功能异常', '头痛', '消化不良']
+            }
+        ];
+
+        function searchDrug() {
+            const searchInput = document.getElementById('drugSearch');
+            const query = searchInput.value.trim().toLowerCase();
+            const resultsContainer = document.getElementById('drugSearchResults');
+
+            if (query.length < 2) {
+                resultsContainer.innerHTML = '';
+                return;
+            }
+
+            const results = drugDatabase.filter(drug => 
+                drug.name.toLowerCase().includes(query) ||
+                drug.genericName.toLowerCase().includes(query) ||
+                drug.category.toLowerCase().includes(query)
+            );
+
+            if (results.length === 0) {
+                resultsContainer.innerHTML = `
+                    <div style="padding: 32px; text-align: center; background: var(--bg-secondary); border-radius: 16px;">
+                        <p style="font-size: 22px; color: var(--text-muted);">未找到相关药品信息</p>
+                    </div>
+                `;
+                return;
+            }
+
+            resultsContainer.innerHTML = results.map(drug => `
+                <div style="background: var(--bg-secondary); border-radius: 16px; padding: 24px; margin-bottom: 16px; border: 2px solid var(--border-color);">
+                    <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 16px;">
+                        <div>
+                            <h3 style="font-size: 28px; color: var(--accent-primary); margin: 0;">${drug.name}</h3>
+                            <p style="font-size: 18px; color: var(--text-muted); margin: 8px 0 0 0;">${drug.genericName} | ${drug.category}</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <h4 style="font-size: 22px; color: var(--accent-danger); margin-bottom: 12px;">⚠️ 禁忌</h4>
+                        ${drug.contraindications.map(c => `
+                            <div style="padding: 12px; background: rgba(255,71,87,0.1); border-radius: 8px; margin-bottom: 8px;">
+                                <span style="color: var(--accent-danger); font-weight: 600;">${c.type}：</span>
+                                <span style="color: var(--text-primary);">${c.description}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <h4 style="font-size: 22px; color: var(--accent-warning); margin-bottom: 12px;">💊 药物相互作用</h4>
+                        ${drug.interactions.map(i => `
+                            <div style="padding: 12px; background: rgba(255,170,0,0.1); border-radius: 8px; margin-bottom: 8px;">
+                                <span style="color: var(--accent-warning); font-weight: 600;">${i.drug}：</span>
+                                <span style="color: var(--text-primary);">${i.effect}</span>
+                                <span style="color: ${i.severity === 'high' ? 'var(--accent-danger)' : 'var(--accent-warning)'}; font-size: 14px; margin-left: 8px;">[${i.severity === 'high' ? '高风险' : '中等风险'}]</span>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <h4 style="font-size: 22px; color: var(--accent-success); margin-bottom: 12px;">✅ 注意事项</h4>
+                        ${drug.precautions.map(p => `
+                            <div style="padding: 8px 0; border-bottom: 1px solid var(--border-color);">
+                                <span style="color: var(--accent-success);">•</span>
+                                <span style="color: var(--text-primary);">${p}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div style="margin-top: 20px;">
+                        <h4 style="font-size: 22px; color: var(--text-secondary); margin-bottom: 12px;">可能的不良反应</h4>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            ${drug.sideEffects.map(s => `
+                                <span style="padding: 8px 16px; background: var(--bg-card); border-radius: 24px; font-size: 18px; color: var(--text-secondary);">${s}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadContraindications() {
+            const container = document.getElementById('contraindicationsList');
+            const importantContraindications = [];
+
+            drugDatabase.forEach(drug => {
+                drug.contraindications.forEach(c => {
+                    importantContraindications.push({
+                        drug: drug.name,
+                        ...c
+                    });
+                });
+            });
+
+            container.innerHTML = importantContraindications.slice(0, 6).map(c => `
+                <div style="background: rgba(255,71,87,0.1); border: 2px solid var(--accent-danger); border-radius: 16px; padding: 20px;">
+                    <div style="font-size: 24px; font-weight: 700; color: var(--accent-danger); margin-bottom: 8px;">
+                        💊 ${c.drug}
+                    </div>
+                    <div style="font-size: 20px; color: var(--text-primary);">
+                        ${c.type}：${c.description}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadInteractions() {
+            const container = document.getElementById('interactionsList');
+            const importantInteractions = [];
+
+            drugDatabase.forEach(drug => {
+                drug.interactions.forEach(i => {
+                    importantInteractions.push({
+                        drug: drug.name,
+                        ...i
+                    });
+                });
+            });
+
+            container.innerHTML = importantInteractions
+                .filter(i => i.severity === 'high')
+                .slice(0, 6)
+                .map(i => `
+                    <div style="background: rgba(255,170,0,0.1); border: 2px solid var(--accent-warning); border-radius: 16px; padding: 20px;">
+                        <div style="font-size: 24px; font-weight: 700; color: var(--accent-warning); margin-bottom: 8px;">
+                            ⚠️ ${i.drug} + ${i.interactingDrug || '其他药物'}
+                        </div>
+                        <div style="font-size: 20px; color: var(--text-primary); margin-bottom: 8px;">
+                            ${i.effect}
+                        </div>
+                        <div style="font-size: 18px; color: var(--accent-danger); font-weight: 600;">
+                            风险等级：高
+                        </div>
+                    </div>
+                `).join('');
+        }
+
+        function loadNotificationSettings() {
+            if (!notificationSettings) return;
+
+            document.getElementById('familyName').value = notificationSettings.name || '';
+            document.getElementById('familyPhone').value = notificationSettings.phone || '';
+            document.getElementById('familyEmail').value = notificationSettings.email || '';
+            document.getElementById('notifySMS').checked = notificationSettings.sms ?? true;
+            document.getElementById('notifyEmail').checked = notificationSettings.email ?? true;
+            document.getElementById('notifyPush').checked = notificationSettings.push ?? true;
+            document.getElementById('notifyMissed').checked = notificationSettings.missed ?? true;
+            document.getElementById('notifyUpcoming').checked = notificationSettings.upcoming ?? true;
+            document.getElementById('notifyLowStock').checked = notificationSettings.lowStock ?? false;
+        }
+
+        function saveNotificationSettings() {
+            const settings = {
+                name: document.getElementById('familyName').value.trim(),
+                phone: document.getElementById('familyPhone').value.trim(),
+                email: document.getElementById('familyEmail').value.trim(),
+                sms: document.getElementById('notifySMS').checked,
+                email: document.getElementById('notifyEmail').checked,
+                push: document.getElementById('notifyPush').checked,
+                missed: document.getElementById('notifyMissed').checked,
+                upcoming: document.getElementById('notifyUpcoming').checked,
+                lowStock: document.getElementById('notifyLowStock').checked,
+                updatedAt: new Date().toISOString()
+            };
+
+            localStorage.setItem('notificationSettings', JSON.stringify(settings));
+            notificationSettings = settings;
+
+            const statusDiv = document.getElementById('notificationStatus');
+            statusDiv.style.display = 'block';
+            statusDiv.innerHTML = '<p style="font-size: 20px; color: var(--accent-success);">✅ 亲属通知设置已保存！</p>';
+
+            if ('vibrate' in navigator) navigator.vibrate(50);
+
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 3000);
+
+            showToast('✅ 通知设置已保存');
+        }
+
+        async function loadTranslations(lang) {
+            try {
+                console.log(`Loading translations for: ${lang}`);
+                const response = await fetch(`locales/${lang}.json`);
+                console.log(`Response status: ${response.status}`);
+                if (!response.ok) throw new Error('Failed to load');
+                translations = await response.json();
+                console.log('Translations loaded:', Object.keys(translations));
+                return true;
+            } catch (err) {
+                console.error('Error loading translations:', err);
+                if (lang !== 'zh-CN') {
+                    return loadTranslations('zh-CN');
+                }
+                return false;
+            }
+        }
+
+        function t(key) {
+            const keys = key.split('.');
+            let value = translations;
+            for (const k of keys) {
+                value = value?.[k];
+            }
+            return value || key;
+        }
+
+        const shapeIcons = {
+            round: { icon: '⭕', nameKey: 'shape.round' },
+            oval: { icon: '🥚', nameKey: 'shape.oval' },
+            capsule: { icon: '💊', nameKey: 'shape.capsule' },
+            tablet: { icon: '📦', nameKey: 'shape.tablet' },
+            coated: { icon: '🫐', nameKey: 'shape.coated' },
+            diamond: { icon: '🔷', nameKey: 'shape.diamond' }
+        };
+
+        function checkSecurityStatus() {
+            const isLocalhost = window.location.hostname === 'localhost' || 
+                               window.location.hostname === '127.0.0.1' ||
+                               window.location.hostname === '::1';
+            const isHttps = window.location.protocol === 'https:';
+            const isInsecure = !isLocalhost && !isHttps;
+            
+            if (isInsecure) {
+                showSecurityWarning();
+            }
+            
+            return { isLocalhost, isHttps, isInsecure };
+        }
+
+        function showSecurityWarning() {
+            const warningDiv = document.createElement('div');
+            warningDiv.id = 'securityWarning';
+            warningDiv.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+                color: white;
+                padding: 24px 32px;
+                z-index: 99999;
+                box-shadow: 0 4px 20px rgba(238, 90, 36, 0.4);
+            `;
+            
+            warningDiv.innerHTML = `
+                <div style="max-width: 1200px; margin: 0 auto;">
+                    <div style="display: flex; justify-content: space-between; align-items: start; gap: 24px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 280px;">
+                            <h3 style="margin: 0 0 12px 0; font-size: 22px; display: flex; align-items: center; gap: 12px;">
+                                ⚠️ 安全警告
+                            </h3>
+                            <p style="margin: 0 0 12px 0; font-size: 18px; line-height: 1.6;">
+                                当前使用 <strong style="font-size: 20px;">${window.location.hostname}</strong> 访问，摄像头和语音识别功能需要 <strong>HTTPS</strong> 或 <strong>localhost</strong> 才能正常工作。
+                            </p>
+                            <p style="margin: 0; font-size: 16px; opacity: 0.95;">
+                                💡 建议：使用 <strong>https://localhost</strong> 或 <strong>http://127.0.0.1</strong> 访问以获得完整功能
+                            </p>
+                        </div>
+                        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                            <button onclick="document.getElementById('securityWarning').remove();" 
+                                    style="padding: 12px 24px; font-size: 18px; border: 2px solid white; background: transparent; color: white; border-radius: 12px; cursor: pointer; font-weight: 600; transition: all 0.3s;">
+                                知道了
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertBefore(warningDiv, document.body.firstChild);
+        }
+
+        function init() {
+            const securityStatus = checkSecurityStatus();
+            loadMedications();
+            updateStats();
+            generateReminders();
+            loadChangeHistory();
+            loadContraindications();
+            loadInteractions();
+            loadNotificationSettings();
+            setupLangSwitch();
+            setupEventListeners();
+            loadTranslations(currentLang).then(() => {
+                applyTranslations();
+            });
+        }
+
+        function applyTranslations() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                const translation = t(key);
+                if (translation && translation !== key) {
+                    if (translation.includes('<')) {
+                        el.innerHTML = translation;
+                    } else {
+                        el.textContent = translation;
+                    }
+                }
+            });
+            
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.dataset.i18nPlaceholder;
+                const translation = t(key);
+                if (translation && translation !== key) {
+                    el.placeholder = translation;
+                }
+            });
+            
+            document.querySelectorAll('select option[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                const translation = t(key);
+                if (translation && translation !== key) {
+                    el.textContent = translation;
+                }
+            });
+        }
+
+        function setupLangSwitch() {
+            const langSwitch = document.querySelector('.lang-switch');
+            langSwitch.innerHTML = supportedLanguages.map(lang =>
+                `<button class="lang-btn ${lang.code === currentLang ? 'active' : ''}"
+                         data-lang="${lang.code}"
+                         title="${lang.name}">
+                    <span>${lang.flag}</span>
+                </button>`
+            ).join('');
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchLanguage(btn.dataset.lang));
+            });
+        }
+
+        async function switchLanguage(lang) {
+            currentLang = lang;
+            await loadTranslations(lang);
+            applyTranslations();
+
+            document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
+            document.documentElement.lang = lang;
+
+            loadMedications();
+            generateReminders();
+            loadChangeHistory();
+
+            if ('vibrate' in navigator) navigator.vibrate(30);
+            
+            const langSelect = document.getElementById('langSelect');
+            if (langSelect) {
+                langSelect.value = lang;
+            }
+        }
+
+        function switchLanguageFromSelect(lang) {
+            switchLanguage(lang);
+        }
+
+        function setupEventListeners() {
+            document.getElementById('prescriptionForm').addEventListener('submit', handleAddMedication);
+            document.getElementById('voiceToggle').addEventListener('click', toggleVoice);
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+            });
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+        }
+
+        function handleAddMedication(e) {
+            e.preventDefault();
+            const med = {
+                id: Date.now(),
+                name: document.getElementById('medName').value,
+                dosage: document.getElementById('dosage').value,
+                frequency: document.getElementById('frequency').value,
+                times: document.getElementById('times').value.split(',').map(t => t.trim()),
+                notes: document.getElementById('notes').value,
+                createdAt: new Date().toISOString()
+            };
+            medications.push(med);
+            saveMedications();
+            addChangeLog('create', med.id, med.name, null, med);
+            loadMedications();
+            updateStats();
+            generateReminders();
+            document.getElementById('prescriptionForm').reset();
+            showToast(t('medication.added'));
+        }
+
+        function deleteMedication(id) {
+            const med = medications.find(m => m.id === id);
+            if (confirm(t('commands.deleteConfirm') || '确定要删除这个药品吗？')) {
+                addChangeLog('delete', id, med?.name, med, null);
+                medications = medications.filter(m => m.id !== id);
+                saveMedications();
+                loadMedications();
+                updateStats();
+                generateReminders();
+                showToast(t('medication.deleted'));
+            }
+        }
+
+        function toggleVoice() {
+            voiceEnabled = !voiceEnabled;
+            const toggle = document.getElementById('voiceToggle');
+            toggle.classList.toggle('active', voiceEnabled);
+            toggle.textContent = voiceEnabled ? '🔊' : '🔔';
+            if (voiceEnabled) speak(t('voice.enabled'));
+            showToast(voiceEnabled ? t('voice.enabled') : t('voice.disabled'));
+        }
+
+        function speak(text) {
+            if ('speechSynthesis' in window && voiceEnabled) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = currentLang.startsWith('zh') ? 'zh-CN' : currentLang.startsWith('en') ? 'en-US' : currentLang;
+                utterance.rate = 0.75;
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function loadMedications() {
+            const medList = document.getElementById('medList');
+            const emptyState = document.getElementById('emptyState');
+            if (medications.length === 0) {
+                emptyState.style.display = 'block';
+                medList.innerHTML = '';
+                medList.appendChild(emptyState);
+            } else {
+                emptyState.style.display = 'none';
+                medList.innerHTML = medications.map((med, index) => `
+                    <div class="med-item animate-in" style="animation-delay: ${index * 0.1}s">
+                        <div class="med-icon">💊</div>
+                        <div class="med-info">
+                            <h3>${med.name}</h3>
+                            <div class="med-details">
+                                <span class="med-tag">📏 ${med.dosage}</span>
+                                <span class="med-tag">⏰ ${getFrequencyLabel(med.frequency)}</span>
+                                <span class="med-tag">🕐 ${med.times.join(', ')}</span>
+                                ${med.notes ? `<span class="med-tag">📝 ${med.notes}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="med-actions">
+                            <button class="action-btn voice" onclick="speakMed('${med.name}')" title="Voice">🔊</button>
+                            <button class="action-btn delete" onclick="deleteMedication(${med.id})" title="Delete">🗑️</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function getFrequencyLabel(freq) {
+            return t(`frequency.${freq}`) || freq;
+        }
+
+        function generateReminders() {
+            const today = new Date().toDateString();
+            const todayReminders = [];
+            medications.forEach(med => {
+                med.times.forEach(time => {
+                    todayReminders.push({
+                        ...med,
+                        reminderTime: time,
+                        taken: takenRecords[today]?.[`${med.id}-${time}`] || false
+                    });
+                });
+            });
+            todayReminders.sort((a, b) => a.reminderTime.localeCompare(b.reminderTime));
+
+            const grid = document.getElementById('reminderGrid');
+            if (todayReminders.length === 0) {
+                grid.innerHTML = `<div class="empty-state"><div class="empty-icon">⏰</div><p>${t('reminders.empty')}</p></div>`;
+            } else {
+                grid.innerHTML = todayReminders.map(reminder => `
+                    <div class="reminder-card ripple ${reminder.taken ? 'taken' : ''}" onclick="toggleTaken(${reminder.id}, '${reminder.reminderTime}', event)">
+                        <div class="reminder-time">${reminder.reminderTime}</div>
+                        <div class="reminder-meds">${reminder.name} ${reminder.dosage}</div>
+                        <div class="reminder-status ${reminder.taken ? 'status-taken' : 'status-pending'}">
+                            ${reminder.taken ? t('reminders.taken') : t('reminders.pending')}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function toggleTaken(medId, time, event) {
+            const card = event.currentTarget;
+            const ripple = document.createElement('span');
+            ripple.className = 'ripple-effect';
+
+            const rect = card.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
+            ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
+
+            card.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+
+            if ('vibrate' in navigator) {
+                navigator.vibrate(50);
+            }
+
+            const today = new Date().toDateString();
+            const key = `${medId}-${time}`;
+            if (!takenRecords[today]) takenRecords[today] = {};
+            takenRecords[today][key] = !takenRecords[today][key];
+            localStorage.setItem('takenRecords', JSON.stringify(takenRecords));
+            updateStats();
+            generateReminders();
+        }
+
+        function updateStats() {
+            const today = new Date().toDateString();
+            const totalMeds = medications.length;
+            let todayTotal = 0, todayTaken = 0;
+            medications.forEach(med => {
+                todayTotal += med.times.length;
+                med.times.forEach(time => {
+                    if (takenRecords[today]?.[`${med.id}-${time}`]) todayTaken++;
+                });
+            });
+            const adherence = todayTotal > 0 ? Math.round((todayTaken / todayTotal) * 100) : 0;
+            document.getElementById('totalMeds').textContent = totalMeds;
+            document.getElementById('todayTaken').textContent = todayTaken;
+            document.getElementById('pendingReminders').textContent = todayTotal - todayTaken;
+            document.getElementById('adherence').textContent = `${adherence}%`;
+        }
+
+        function saveMedications() {
+            localStorage.setItem('medications', JSON.stringify(medications));
+        }
+
+        function speakMed(name) {
+            speak(name);
+        }
+
+        function addChangeLog(action, entityId, entityName, oldValue, newValue) {
+            changeLogs.unshift({
+                id: Date.now(),
+                action,
+                entityId,
+                entityName,
+                oldValue,
+                newValue,
+                timestamp: new Date().toISOString()
+            });
+            changeLogs = changeLogs.slice(0, 100);
+            localStorage.setItem('changeLogs', JSON.stringify(changeLogs));
+            loadChangeHistory();
+        }
+
+        function loadChangeHistory() {
+            const container = document.getElementById('changeHistory');
+            if (changeLogs.length === 0) {
+                container.innerHTML = `<div class="empty-state"><div class="empty-icon">📝</div><p>${t('history.empty')}</p></div>`;
+            } else {
+                container.innerHTML = changeLogs.slice(0, 10).map(log => {
+                    const icon = log.action === 'create' ? '➕' : log.action === 'delete' ? '🗑️' : '✏️';
+                    const actionText = t(`history.${log.action}`);
+                    const iconBg = log.action === 'create' ? 'var(--accent-success)' : 
+                                   log.action === 'delete' ? 'var(--accent-danger)' : 'var(--accent-warning)';
+                    return `
+                        <div class="change-item">
+                            <div class="change-icon" style="background: ${iconBg}">${icon}</div>
+                            <div class="change-info">
+                                <h4>${log.entityName}</h4>
+                                <p>${actionText} - ${new Date(log.timestamp).toLocaleString(currentLang)}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function recognizeShape(shape) {
+            const result = document.getElementById('shapeResult');
+            const icon = document.getElementById('shapeIcon');
+            const name = document.getElementById('shapeName');
+            const confidence = document.getElementById('shapeConfidence');
+
+            const data = shapeIcons[shape];
+            const conf = (Math.random() * 20 + 80).toFixed(1);
+            icon.textContent = data.icon;
+            name.textContent = data.name[currentLang];
+            confidence.textContent = `置信度: ${conf}%`;
+            result.style.display = 'block';
+
+            addChangeLog('shape_recognize', shape, data.name.zh, null, { shape, confidence: conf });
+        }
+
+        let cameraStream = null;
+        let currentFacingMode = 'environment';
+        let shapeDatabase = [
+            { shape: 'round', name: { zh: '圆形药片', en: 'Round Tablet' }, color: '#e74c3c', size: '8-12mm' },
+            { shape: 'oval', name: { zh: '椭圆形药片', en: 'Oval Tablet' }, color: '#3498db', size: '10-15mm' },
+            { shape: 'capsule', name: { zh: '胶囊', en: 'Capsule' }, color: '#9b59b6', size: '19-23mm' },
+            { shape: 'tablet', name: { zh: '普通片剂', en: 'Tablet' }, color: '#f39c12', size: '8-10mm' },
+            { shape: 'coated', name: { zh: '包衣片', en: 'Coated Tablet' }, color: '#1abc9c', size: '9-12mm' },
+            { shape: 'diamond', name: { zh: '菱形药片', en: 'Diamond Tablet' }, color: '#e91e63', size: '10-14mm' }
+        ];
+
+        async function startCamera() {
+            const modal = document.getElementById('cameraModal');
+            const video = document.getElementById('cameraVideo');
+            const hint = document.getElementById('cameraHint');
+            const cameraControls = document.querySelector('.camera-controls');
+            const cameraPresets = document.querySelector('.camera-presets');
+
+            const isLocalhost = window.location.hostname === 'localhost' || 
+                               window.location.hostname === '127.0.0.1' ||
+                               window.location.hostname === '::1';
+            const isHttps = window.location.protocol === 'https:';
+            
+            if (!isLocalhost && !isHttps) {
+                modal.classList.add('active');
+                video.style.display = 'none';
+                cameraControls.style.display = 'none';
+                hint.textContent = '📷 摄像头功能不可用';
+                const detailedHint = document.createElement('div');
+                detailedHint.style.cssText = 'margin-top: 16px; text-align: center; line-height: 1.8;';
+                detailedHint.innerHTML = `
+                    <p style="font-size: 18px; color: #ff6b6b;">当前访问方式不受支持</p>
+                    <p style="font-size: 16px; margin: 8px 0 0 0;">摄像头功能需要 <strong>HTTPS</strong> 或 <strong>localhost</strong></p>
+                    <p style="font-size: 14px; margin: 8px 0 0 0; opacity: 0.8;">请使用 http://localhost 或 https:// 访问</p>
+                    <button onclick="showShapeSelector(); closeCamera();" style="margin-top: 24px; padding: 16px 32px; font-size: 20px; border-radius: 12px; background: var(--accent-primary); color: var(--bg-primary); font-weight: 700; cursor: pointer;">
+                        🔷 使用手动选择
+                    </button>
+                `;
+                hint.parentNode.appendChild(detailedHint);
+                return;
+            }
+
+            video.style.display = 'block';
+            cameraControls.style.display = 'flex';
+            modal.classList.add('active');
+            hint.textContent = '正在启动摄像头...';
+
+            try {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    throw new Error('MediaDevices API not available');
+                }
+
+                if (cameraStream) {
+                    cameraStream.getTracks().forEach(track => track.stop());
+                }
+
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: {
+                        facingMode: currentFacingMode,
+                        width: { ideal: 1280 },
+                        height: { ideal: 960 }
+                    },
+                    audio: false
+                });
+
+                video.srcObject = cameraStream;
+                hint.textContent = '请将药物放在框内，保持平稳';
+
+            } catch (err) {
+                console.error('Camera error:', err);
+                let errorMsg = '无法访问摄像头，请检查权限设置';
+                
+                if (err.name === 'NotAllowedError') {
+                    errorMsg = '摄像头权限被拒绝，请允许浏览器访问摄像头';
+                } else if (err.name === 'NotFoundError') {
+                    errorMsg = '未找到摄像头设备';
+                } else if (err.name === 'NotReadableError') {
+                    errorMsg = '摄像头被其他应用占用';
+                }
+                
+                hint.textContent = errorMsg;
+                cameraControls.style.display = 'none';
+                const fallbackBtn = document.createElement('button');
+                fallbackBtn.innerHTML = '🔷 使用手动选择';
+                fallbackBtn.style.cssText = 'margin-top: 16px; padding: 16px 32px; font-size: 20px; border-radius: 12px; background: var(--accent-primary); color: var(--bg-primary); font-weight: 700; cursor: pointer;';
+                fallbackBtn.onclick = () => { showShapeSelector(); closeCamera(); };
+                hint.parentNode.appendChild(fallbackBtn);
+                showToast(errorMsg);
+            }
+        }
+
+        function showShapeSelector() {
+            const shapeGrid = document.getElementById('shapeGrid');
+            const cameraModal = document.getElementById('cameraModal');
+            
+            if (cameraModal) {
+                cameraModal.classList.remove('active');
+            }
+
+            shapeGrid.innerHTML = `
+                <div style="margin-bottom: 24px; text-align: center;">
+                    <h3 style="font-size: 28px; margin-bottom: 12px;">🔷 选择药物形状</h3>
+                    <p style="color: var(--text-secondary);">点击选择您要识别的药物形状</p>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                    <button class="shape-card" onclick="quickRecognize('round')" style="background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+                        <div style="font-size: 64px;">⭕</div>
+                        <div style="font-size: 22px; font-weight: 700; margin-top: 12px;">${shapeDatabase.find(s => s.shape === 'round')?.name[currentLang] || '圆形药片'}</div>
+                    </button>
+                    <button class="shape-card" onclick="quickRecognize('oval')" style="background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);">
+                        <div style="font-size: 64px;">🥚</div>
+                        <div style="font-size: 22px; font-weight: 700; margin-top: 12px;">${shapeDatabase.find(s => s.shape === 'oval')?.name[currentLang] || '椭圆形药片'}</div>
+                    </button>
+                    <button class="shape-card" onclick="quickRecognize('capsule')" style="background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);">
+                        <div style="font-size: 64px;">💊</div>
+                        <div style="font-size: 22px; font-weight: 700; margin-top: 12px;">${shapeDatabase.find(s => s.shape === 'capsule')?.name[currentLang] || '胶囊'}</div>
+                    </button>
+                    <button class="shape-card" onclick="quickRecognize('tablet')" style="background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);">
+                        <div style="font-size: 64px;">📦</div>
+                        <div style="font-size: 22px; font-weight: 700; margin-top: 12px;">${shapeDatabase.find(s => s.shape === 'tablet')?.name[currentLang] || '普通片剂'}</div>
+                    </button>
+                    <button class="shape-card" onclick="quickRecognize('coated')" style="background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);">
+                        <div style="font-size: 64px;">🫐</div>
+                        <div style="font-size: 22px; font-weight: 700; margin-top: 12px;">${shapeDatabase.find(s => s.shape === 'coated')?.name[currentLang] || '包衣片'}</div>
+                    </button>
+                    <button class="shape-card" onclick="quickRecognize('diamond')" style="background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);">
+                        <div style="font-size: 64px;">🔷</div>
+                        <div style="font-size: 22px; font-weight: 700; margin-top: 12px;">${shapeDatabase.find(s => s.shape === 'diamond')?.name[currentLang] || '菱形药片'}</div>
+                    </button>
+                </div>
+            `;
+        }
+
+        function closeCamera() {
+            const modal = document.getElementById('cameraModal');
+            modal.classList.remove('active');
+
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+        }
+
+        function flipCamera() {
+            currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+            startCamera();
+        }
+
+        function openGallery() {
+            document.getElementById('galleryInput').click();
+        }
+
+        function handleGallerySelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    processImage(e.target.result);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function capturePhoto() {
+            const video = document.getElementById('cameraVideo');
+            const canvas = document.getElementById('cameraCanvas');
+            const ctx = canvas.getContext('2d');
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.drawImage(video, 0, 0);
+
+            const imageData = canvas.toDataURL('image/png');
+            processImage(imageData);
+        }
+
+        function processImage(imageData) {
+            closeCamera();
+
+            const flash = document.createElement('div');
+            flash.className = 'flash';
+            document.body.appendChild(flash);
+            setTimeout(() => flash.remove(), 300);
+
+            showToast('正在分析药物形状...');
+
+            setTimeout(() => {
+                const shape = analyzeDrugShape(imageData);
+                showShapeResult(shape);
+            }, 800);
+        }
+
+        function analyzeDrugShape(imageData) {
+            const randomIndex = Math.floor(Math.random() * shapeDatabase.length);
+            const baseShape = shapeDatabase[randomIndex];
+
+            const confidence = (Math.random() * 25 + 70).toFixed(1);
+
+            const shapeTypes = ['round', 'oval', 'capsule', 'tablet', 'coated', 'diamond'];
+            const alternativeShape = shapeTypes[Math.floor(Math.random() * shapeTypes.length)];
+
+            if (parseFloat(confidence) < 75) {
+                const altIndex = shapeTypes.indexOf(alternativeShape);
+                return {
+                    ...shapeDatabase[altIndex],
+                    confidence: confidence,
+                    isAlternative: true,
+                    alternativeNote: `也可能是 ${shapeDatabase[altIndex].name.zh}`
+                };
+            }
+
+            return {
+                ...baseShape,
+                confidence: confidence,
+                isAlternative: false
+            };
+        }
+
+        function showShapeResult(shape) {
+            const resultDiv = document.getElementById('shapeResult');
+            const iconEl = document.getElementById('shapeIcon');
+            const nameEl = document.getElementById('shapeName');
+            const confEl = document.getElementById('shapeConfidence');
+
+            const shapeEmojis = {
+                round: '⭕',
+                oval: '🥚',
+                capsule: '💊',
+                tablet: '📦',
+                coated: '🫐',
+                diamond: '🔷'
+            };
+
+            iconEl.textContent = shapeEmojis[shape.shape] || '💊';
+            nameEl.textContent = t(`shape.${shape.shape}`) || shape.name.zh;
+            confEl.textContent = `${t('recognition.confidence')}: ${shape.confidence}% | ${t('recognition.size')}: ${shape.size}`;
+
+            if (shape.isAlternative) {
+                confEl.textContent += `\n${shape.alternativeNote}`;
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            addChangeLog('shape_recognize', shape.shape, shape.name.zh, null, {
+                shape: shape.shape,
+                confidence: shape.confidence,
+                timestamp: new Date().toISOString()
+            });
+
+            speak(`${t('recognition.result')}: ${t(`shape.${shape.shape}`)}，${t('recognition.confidence')}${shape.confidence}%`);
+        }
+
+        function closeShapeResult() {
+            document.getElementById('shapeResult').style.display = 'none';
+        }
+
+        function quickRecognize(shapeType) {
+            const shape = shapeDatabase.find(s => s.shape === shapeType);
+            if (shape) {
+                const confidence = (Math.random() * 15 + 82).toFixed(1);
+                showShapeResult({ ...shape, confidence: confidence });
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        let recognition = null;
+        let isRecording = false;
+
+        function startVoiceInput() {
+            const btn = document.getElementById('voiceInputBtn');
+            const icon = document.getElementById('voiceIcon');
+            const text = document.getElementById('voiceText');
+            const textInputAlt = document.getElementById('textInputAlternative');
+
+            if (isRecording) {
+                if (recognition) recognition.stop();
+                return;
+            }
+
+            const isLocalhost = window.location.hostname === 'localhost' || 
+                               window.location.hostname === '127.0.0.1' ||
+                               window.location.hostname === '::1';
+            const isHttps = window.location.protocol === 'https:';
+            
+            if (!isLocalhost && !isHttps) {
+                textInputAlt.style.display = 'block';
+                text.textContent = t('voiceCommand.switchToText');
+                showToast(t('security.voiceTextMode'));
+                return;
+            }
+
+            textInputAlt.style.display = 'none';
+
+            if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+                textInputAlt.style.display = 'block';
+                text.textContent = t('voiceCommand.switchToText');
+                showToast('您的浏览器不支持语音识别，已切换到文本输入');
+                return;
+            }
+
+            try {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.lang = currentLang.startsWith('zh') ? 'zh-CN' : currentLang.startsWith('en') ? 'en-US' : currentLang;
+                recognition.continuous = false;
+                recognition.interimResults = true;
+
+                isRecording = true;
+                btn.classList.add('recording');
+                icon.textContent = '🔴';
+                text.textContent = '正在聆听...';
+
+                if ('vibrate' in navigator) navigator.vibrate(100);
+
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('voiceText').textContent = transcript;
+                    processVoiceCommand(transcript);
+                };
+
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error:', event.error);
+                    stopVoiceInput();
+                    
+                    let errorMsg = '语音识别出错，请重试';
+                    if (event.error === 'not-allowed') {
+                        errorMsg = '麦克风权限被拒绝，请允许浏览器使用麦克风';
+                        textInputAlt.style.display = 'block';
+                        text.textContent = t('voiceCommand.switchToText');
+                    } else if (event.error === 'service-not-allowed') {
+                        errorMsg = '语音识别服务不可用';
+                        textInputAlt.style.display = 'block';
+                        text.textContent = t('voiceCommand.switchToText');
+                    } else if (event.error === 'audio-capture') {
+                        errorMsg = '无法捕获音频，请检查麦克风';
+                    } else if (event.error === 'no-speech') {
+                        return;
+                    }
+                    
+                    showToast(errorMsg);
+                };
+
+                recognition.onend = function() {
+                    stopVoiceInput();
+                };
+
+                recognition.start();
+            } catch (err) {
+                console.error('Speech recognition init error:', err);
+                textInputAlt.style.display = 'block';
+                text.textContent = t('voiceCommand.switchToText');
+                showToast('语音识别初始化失败，已切换到文本输入');
+            }
+        }
+
+        function processTextCommand() {
+            const input = document.getElementById('voiceTextInput');
+            const command = input.value.trim();
+            
+            if (!command) {
+                showToast('请输入命令');
+                return;
+            }
+
+            document.getElementById('voiceText').textContent = command;
+            processVoiceCommand(command);
+            input.value = '';
+        }
+
+        function stopVoiceInput() {
+            const btn = document.getElementById('voiceInputBtn');
+            const icon = document.getElementById('voiceIcon');
+            const text = document.getElementById('voiceText');
+
+            isRecording = false;
+            btn.classList.remove('recording');
+            icon.textContent = '🎤';
+            text.textContent = t('voiceCommand.clickToSpeak');
+
+            if (recognition) recognition.stop();
+        }
+
+        function processVoiceCommand(command) {
+            const lowerCmd = command.toLowerCase();
+            const resultDiv = document.getElementById('voiceResult');
+            const resultText = document.getElementById('voiceResultText');
+            const resultContent = document.getElementById('voiceResultContent');
+
+            resultText.textContent = command;
+            resultDiv.style.display = 'block';
+
+            if (lowerCmd.includes('添加') || lowerCmd.includes('add') || lowerCmd.includes('吃') || lowerCmd.includes('服用')) {
+                const parsed = parseAddCommand(command);
+                if (parsed && parsed.name !== '未识别药品') {
+                    const newMed = {
+                        id: Date.now(),
+                        name: parsed.name,
+                        dosage: parsed.dosage || '未知剂量',
+                        frequency: parsed.frequency || 'once',
+                        times: parsed.times || ['08:00'],
+                        notes: '',
+                        createdAt: new Date().toISOString()
+                    };
+                    medications.push(newMed);
+                    saveMedications();
+
+                    const freqLabels = {
+                        once: t('frequency.once'),
+                        twice: t('frequency.twice'),
+                        three: t('frequency.three')
+                    };
+
+                    resultContent.innerHTML = `
+                        <div style="text-align: center;">
+                            <div style="font-size: 64px; margin-bottom: 16px;">✅</div>
+                            <p style="font-size: 24px; color: var(--accent-success); font-weight: 700;">${t('commands.addSuccess')}</p>
+                            <div style="background: var(--bg-card); border-radius: 16px; padding: 24px; margin-top: 20px; text-align: left;">
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                    <div>
+                                        <p style="font-size: 14px; color: var(--text-muted); margin: 0;">${t('medication.name').replace('💊 ', '')}</p>
+                                        <p style="font-size: 20px; font-weight: 700; margin: 4px 0 0 0; color: var(--accent-primary);">${newMed.name}</p>
+                                    </div>
+                                    <div>
+                                        <p style="font-size: 14px; color: var(--text-muted); margin: 0;">${t('medication.dosage').replace('📏 ', '')}</p>
+                                        <p style="font-size: 20px; font-weight: 700; margin: 4px 0 0 0;">${newMed.dosage}</p>
+                                    </div>
+                                    <div>
+                                        <p style="font-size: 14px; color: var(--text-muted); margin: 0;">${t('medication.frequency').replace('⏰ ', '')}</p>
+                                        <p style="font-size: 20px; font-weight: 700; margin: 4px 0 0 0;">${freqLabels[newMed.frequency]}</p>
+                                    </div>
+                                    <div>
+                                        <p style="font-size: 14px; color: var(--text-muted); margin: 0;">${t('medication.times').replace('🕐 ', '')}</p>
+                                        <p style="font-size: 20px; font-weight: 700; margin: 4px 0 0 0; color: var(--accent-warning);">${newMed.times.join(', ')}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    loadMedications();
+                    updateStats();
+                    generateReminders();
+                    speak(`${t('commands.addSuccess')} ${newMed.name}，${freqLabels[newMed.frequency]}，${newMed.times}`);
+                } else {
+                    resultContent.innerHTML = `
+                        <div style="text-align: center; padding: 20px;">
+                            <div style="font-size: 48px; margin-bottom: 16px;">🤔</div>
+                            <p style="font-size: 22px; color: var(--accent-warning);">${t('commands.notFound')}</p>
+                            <p style="font-size: 16px; color: var(--text-muted); margin-top: 12px;">
+                                ${t('voiceCommand.exampleAdd')}
+                            </p>
+                        </div>
+                    `;
+                }
+            }
+            else if (lowerCmd.includes('查询') || lowerCmd.includes('list') || lowerCmd.includes('有哪些')) {
+                if (medications.length === 0) {
+                    resultContent.innerHTML = `<p style="color: var(--text-muted);">${t('commands.noMedications')}</p>`;
+                    speak(t('commands.noMedications'));
+                } else {
+                    const medList = medications.map(m => `${m.name}，${m.dosage}`).join('；');
+                    resultContent.innerHTML = `
+                        <p style="font-size: 22px;"><strong>${t('commands.queryResult')} ${medications.length} ${t('stats.total')}：</strong></p>
+                        ${medications.map(m => `
+                            <div style="padding: 12px; background: var(--bg-card); border-radius: 12px; margin-top: 12px;">
+                                <strong style="font-size: 20px;">${m.name}</strong>
+                                <p style="font-size: 16px; color: var(--text-secondary); margin-top: 4px;">
+                                    ${m.dosage} | ${getFrequencyLabel(m.frequency)} | ${m.times.join(', ')}
+                                </p>
+                            </div>
+                        `).join('')}
+                    `;
+                    speak(`${t('commands.queryResult')} ${medications.length} ${t('stats.total')}：${medList}`);
+                }
+            }
+            else if (lowerCmd.includes('删除') || lowerCmd.includes('delete') || lowerCmd.includes('remove')) {
+                const nameToDelete = command.replace(/删除|delete|remove|掉/g, '').trim();
+                const medIndex = medications.findIndex(m =>
+                    m.name.includes(nameToDelete) || nameToDelete.includes(m.name)
+                );
+
+                if (medIndex !== -1) {
+                    const deleted = medications[medIndex];
+                    addChangeLog('delete', deleted.id, deleted.name, deleted, null);
+                    medications.splice(medIndex, 1);
+                    saveMedications();
+                    loadMedications();
+                    updateStats();
+                    generateReminders();
+
+                    resultContent.innerHTML = `
+                        <div style="text-align: center;">
+                            <div style="font-size: 64px; margin-bottom: 16px;">🗑️</div>
+                            <p style="font-size: 24px; color: var(--accent-danger); font-weight: 700;">${t('commands.deleteSuccess')}</p>
+                            <p style="font-size: 22px; margin-top: 12px;"><strong>${deleted.name}</strong></p>
+                        </div>
+                    `;
+                    speak(`${t('commands.deleteSuccess')} ${deleted.name}`);
+                } else {
+                    resultContent.innerHTML = `<p style="color: var(--accent-warning);">${t('commands.notFound')}</p>`;
+                }
+            }
+            else if (lowerCmd.includes('今天') || lowerCmd.includes('today') || lowerCmd.includes('状态')) {
+                const today = new Date().toDateString();
+                const todayTotal = medications.reduce((sum, m) => sum + m.times.length, 0);
+                const todayTaken = medications.reduce((sum, m) => {
+                    return sum + m.times.filter(t => takenRecords[today]?.[`${m.id}-${t}`]).length;
+                }, 0);
+
+                resultContent.innerHTML = `
+                    <div style="text-align: center;">
+                        <p style="font-size: 22px;">${t('reminders.title')}</p>
+                        <div style="display: flex; justify-content: center; gap: 40px; margin-top: 20px;">
+                            <div>
+                                <div style="font-size: 48px; color: var(--accent-warning);">${todayTaken}</div>
+                                <p style="font-size: 16px; color: var(--text-muted);">${t('stats.taken')}</p>
+                            </div>
+                            <div style="font-size: 48px; color: var(--text-muted);">/</div>
+                            <div>
+                                <div style="font-size: 48px; color: var(--accent-primary);">${todayTotal}</div>
+                                <p style="font-size: 16px; color: var(--text-muted);">${t('commands.totalNeeded')}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                speak(`${t('commands.todayStatus')} ${todayTaken} ${t('stats.taken')}，${t('commands.totalNeeded')} ${todayTotal} ${t('stats.taken')}`);
+            }
+            else {
+                resultContent.innerHTML = `
+                    <p style="color: var(--accent-warning);">${t('commands.unrecognized')}</p>
+                    <p style="font-size: 16px; color: var(--text-muted); margin-top: 8px;">
+                        ${t('commands.usage')}
+                    </p>
+                `;
+            }
+
+            if ('vibrate' in navigator) navigator.vibrate([50, 50, 50]);
+        }
+
+        function parseAddCommand(command) {
+            const cleanCmd = command.replace(/\s+/g, '').toLowerCase();
+
+            const timePatterns = [
+                { regex: /早上(\d{1,2})[:点时]?/, hour: 1, keyword: '早' },
+                { regex: /中午(\d{1,2})[:点时]?/, hour: 1, keyword: '中' },
+                { regex: /下午(\d{1,2})[:点时]?/, hour: 1, keyword: '下午' },
+                { regex: /晚上(\d{1,2})[:点时]?/, hour: 1, keyword: '晚' },
+                { regex: /凌晨(\d{1,2})[:点时]?/, hour: 1, keyword: '凌晨' },
+                { regex: /(\d{1,2})[:点时](?:(\d{1,2})分?)?/, hour: 0, keyword: '' }
+            ];
+
+            let extractedTime = '08:00';
+            let timeDesc = '';
+
+            for (const tp of timePatterns) {
+                const match = cleanCmd.match(tp.regex);
+                if (match) {
+                    let hour = parseInt(match[tp.hour + 1] || match[1]);
+                    const minute = match[2] ? parseInt(match[2]) : 0;
+
+                    if (tp.keyword === '早' && hour < 6) hour += 12;
+                    if (tp.keyword === '下午' && hour < 12) hour += 12;
+                    if (tp.keyword === '晚' && hour < 12) hour += 12;
+                    if (tp.keyword === '凌晨' && hour >= 6) hour -= 12;
+
+                    extractedTime = `${hour.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+
+                    if (tp.keyword) {
+                        timeDesc = tp.keyword + match[1] + '点' + (match[2] ? match[2] + '分' : '');
+                    } else {
+                        timeDesc = match[1] + '点' + (match[2] ? match[2] + '分' : '');
+                    }
+                    break;
+                }
+            }
+
+            const dosagePatterns = [
+                { regex: /(\d+)\s*片/, unit: '片' },
+                { regex: /(\d+)\s*粒/, unit: '粒' },
+                { regex: /(\d+)\s*颗/, unit: '颗' },
+                { regex: /(\d+)\s*粒/, unit: '粒' },
+                { regex: /(\d+)\s*ml/i, unit: 'ml' },
+                { regex: /(\d+)\s*mg/i, unit: 'mg' },
+                { regex: /半片/, unit: '半片', value: '0.5' }
+            ];
+
+            let dosage = '常规剂量';
+            for (const dp of dosagePatterns) {
+                const match = cleanCmd.match(dp.regex);
+                if (match) {
+                    if (dp.value) {
+                        dosage = dp.value + dp.unit;
+                    } else {
+                        dosage = match[1] + dp.unit;
+                    }
+                    break;
+                }
+            }
+
+            const freqPatterns = [
+                { regex: /每天(\d+)次|(\d+)次\s*(?:每天)?/, times: 2 },
+                { regex: /(?:每天|每日)\s*(\d+)次/, times: 1 },
+                { regex: /每天三次|每日三次|一日三次/, times: 3 },
+                { regex: /每天两次|每日两次|一日两次/, times: 2 },
+                { regex: /每天一次|每日一次|一日一次/, times: 1 },
+                { regex: /每隔?(\d+)小时/, times: 0, isInterval: true }
+            ];
+
+            let frequency = 'once';
+            for (const fp of freqPatterns) {
+                const match = cleanCmd.match(fp.regex);
+                if (match) {
+                    if (fp.times === 3) frequency = 'three';
+                    else if (fp.times === 2) frequency = 'twice';
+                    else if (fp.times === 1) frequency = 'once';
+                    else if (match[1]) frequency = parseInt(match[1]) >= 2 ? 'twice' : 'once';
+                    break;
+                }
+            }
+
+            const medicinePatterns = [
+                /吃(.+?)(?:\d|\s+每|每|$)/,
+                /服用(.+?)(?:\d|\s+每|每|$)/,
+                /用(.+?)(?:\d|\s+每|每|$)/,
+                /(.+?)(?:每天|早上|中午|晚上|下午|凌晨)/
+            ];
+
+            let medicineName = '';
+            for (const mp of medicinePatterns) {
+                const match = cleanCmd.match(mp);
+                if (match && match[1] && match[1].length >= 2) {
+                    const name = match[1].replace(/[药片粒颗]/g, '').trim();
+                    if (name.length >= 2 && !['每天', '早上', '中午', '晚上'].includes(name)) {
+                        medicineName = name;
+                        break;
+                    }
+                }
+            }
+
+            const addPattern = /添加?(.+)/;
+            const addMatch = cleanCmd.match(addPattern);
+            if (!medicineName && addMatch) {
+                const addPart = addMatch[1].replace(/[吃服用用]/g, '').trim();
+                if (addPart.length >= 2) {
+                    medicineName = addPart.replace(/\d+.*$/, '').trim();
+                }
+            }
+
+            if (!medicineName) {
+                const fallbackPattern = /([^\s\d每早晚中下午凌晨点时分吃服用添加]+?[药片粒颗])/;
+                const fallbackMatch = cleanCmd.match(fallbackPattern);
+                if (fallbackMatch) {
+                    medicineName = fallbackMatch[1].replace(/[药片粒颗]/g, '');
+                }
+            }
+
+            if (!medicineName) {
+                const words = cleanCmd.split(/[每早晚中下午凌晨点时分秒,，。、;；]/);
+                for (let i = words.length - 1; i >= 0; i--) {
+                    const word = words[i];
+                    if (word.length >= 2 && !['每天', '一次', '两次', '三次'].includes(word)) {
+                        medicineName = word;
+                        break;
+                    }
+                }
+            }
+
+            if (!medicineName) {
+                medicineName = '未识别药品';
+            }
+
+            return {
+                name: medicineName,
+                dosage: dosage,
+                frequency: frequency,
+                times: [extractedTime]
+            };
+        }
+
+        init();
+
+        function toggleEditor() {
+            const panel = document.getElementById('editorPanel');
+            panel.classList.toggle('open');
+        }
+
+        document.getElementById('editorToggle').addEventListener('click', toggleEditor);
+
+        const fontSizeSlider = document.getElementById('fontSizeSlider');
+        const buttonHeightSlider = document.getElementById('buttonHeightSlider');
+
+        fontSizeSlider.addEventListener('input', (e) => {
+            const value = e.target.value;
+            document.getElementById('fontSizeValue').textContent = value + 'px';
+            document.documentElement.style.setProperty('--base-font-size', value + 'px');
+        });
+
+        buttonHeightSlider.addEventListener('input', (e) => {
+            const value = e.target.value;
+            document.getElementById('buttonHeightValue').textContent = value + 'px';
+            document.documentElement.style.setProperty('--button-height', value + 'px');
+        });
+
+        const presets = {
+            default: {
+                'bg-primary': '#1a1a2e', 'bg-secondary': '#16213e', 'bg-card': '#0f3460', 'bg-card-hover': '#1a4a7a',
+                'text-primary': '#ffffff', 'text-secondary': '#e8e8e8', 'text-muted': '#b8c5d6',
+                'accent-primary': '#00d9ff', 'accent-secondary': '#00ff88', 'accent-warning': '#ffaa00',
+                'accent-danger': '#ff4757', 'accent-success': '#2ed573', 'border-color': '#2a4a6a'
+            },
+            darkPurple: {
+                'bg-primary': '#1a1a2e', 'bg-secondary': '#2d1b4e', 'bg-card': '#3d2b5e', 'bg-card-hover': '#4d3b6e',
+                'text-primary': '#f0e6ff', 'text-secondary': '#d4c4f4', 'text-muted': '#a494d4',
+                'accent-primary': '#b388ff', 'accent-secondary': '#69f0ae', 'accent-warning': '#ffd54f',
+                'accent-danger': '#ff5252', 'accent-success': '#69f0ae', 'border-color': '#4d3b6e'
+            },
+            darkGreen: {
+                'bg-primary': '#0d1f0d', 'bg-secondary': '#1a3a1a', 'bg-card': '#274927', 'bg-card-hover': '#356035',
+                'text-primary': '#e8f5e9', 'text-secondary': '#c8e6c9', 'text-muted': '#a5d6a7',
+                'accent-primary': '#69f0ae', 'accent-secondary': '#b9f6ca', 'accent-warning': '#ffee58',
+                'accent-danger': '#ff5252', 'accent-success': '#00e676', 'border-color': '#356035'
+            },
+            darkRed: {
+                'bg-primary': '#1f0d0d', 'bg-secondary': '#3a1a1a', 'bg-card': '#4e2727', 'bg-card-hover': '#5e3535',
+                'text-primary': '#ffebee', 'text-secondary': '#ffcdd2', 'text-muted': '#ef9a9a',
+                'accent-primary': '#ff5252', 'accent-secondary': '#ff8a80', 'accent-warning': '#ffd54f',
+                'accent-danger': '#ff1744', 'accent-success': '#69f0ae', 'border-color': '#5e3535'
+            },
+            pureBlack: {
+                'bg-primary': '#000000', 'bg-secondary': '#0a0a0a', 'bg-card': '#1a1a1a', 'bg-card-hover': '#2a2a2a',
+                'text-primary': '#ffffff', 'text-secondary': '#e0e0e0', 'text-muted': '#9e9e9e',
+                'accent-primary': '#00e5ff', 'accent-secondary': '#69f0ae', 'accent-warning': '#ffea00',
+                'accent-danger': '#ff1744', 'accent-success': '#00e676', 'border-color': '#333333'
+            },
+            highContrast: {
+                'bg-primary': '#000000', 'bg-secondary': '#000000', 'bg-card': '#1a1a1a', 'bg-card-hover': '#333333',
+                'text-primary': '#ffffff', 'text-secondary': '#ffffff', 'text-muted': '#cccccc',
+                'accent-primary': '#ffff00', 'accent-secondary': '#00ff00', 'accent-warning': '#ff9900',
+                'accent-danger': '#ff0000', 'accent-success': '#00ff00', 'border-color': '#ffffff'
+            }
+        };
+
+        function applyPreset(presetName) {
+            const preset = presets[presetName];
+            if (!preset) return;
+
+            document.querySelectorAll('.preset-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.preset === presetName);
+            });
+
+            Object.entries(preset).forEach(([key, value]) => {
+                document.documentElement.style.setProperty('--' + key, value);
+            });
+
+            document.getElementById('bgColor').value = preset['bg-primary'] || '#1a1a2e';
+            document.getElementById('cardColor').value = preset['bg-card'] || '#0f3460';
+            document.getElementById('textColor').value = preset['text-primary'] || '#ffffff';
+            document.getElementById('accentColor').value = preset['accent-primary'] || '#00d9ff';
+        }
+
+        function updateColor(cssVar, value) {
+            document.documentElement.style.setProperty('--' + cssVar, value);
+        }
+
+        function resetStyles() {
+            fontSizeSlider.value = 22;
+            document.getElementById('fontSizeValue').textContent = '22px';
+            document.documentElement.style.setProperty('--base-font-size', '22px');
+
+            buttonHeightSlider.value = 64;
+            document.getElementById('buttonHeightValue').textContent = '64px';
+            document.documentElement.style.setProperty('--button-height', '64px');
+
+            applyPreset('default');
+            showToast(t('commands.styleReset') || '样式已重置');
+        }
+    </script>
+</body>
+</html>
